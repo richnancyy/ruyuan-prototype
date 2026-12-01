@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>购课单 · 剑桥启蒙能力评估</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hide-scrollbar { scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    @keyframes couponFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .coupon-float { animation: couponFloat 2.6s ease-in-out infinite; }
+    html.full-shot, html.full-shot body { display: block !important; width: 393px !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #F6F1E9 !important; }
+    html.full-shot body > div { width: 393px !important; max-width: 393px !important; height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; }
+    html.full-shot #mainScroll { overflow: visible !important; flex: none !important; }
+  </style>
+  <script>if (location.search.includes('full=1')) document.documentElement.classList.add('full-shot');</script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#E9E2D8]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#F6F1E9] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]">
+<!-- 顶部状态栏 -->
+<div class="h-11 shrink-0 px-5 flex items-end pb-1 justify-between text-[13px] font-semibold text-[#2A211B] bg-[#FDFBF7]">
+<span class="tracking-wide">9:41</span>
+<div class="flex items-center gap-1.5">
+<iconify-icon class="text-[14px]" icon="solar:signal-bold"></iconify-icon>
+<iconify-icon class="text-[14px]" icon="solar:wi-fi-bold"></iconify-icon>
+<iconify-icon class="text-[17px]" icon="solar:battery-charge-bold"></iconify-icon>
+</div>
+</div>
+<!-- 导航栏 -->
+<header class="shrink-0 bg-[#FDFBF7]">
+<div class="h-12 px-4 flex items-center justify-between">
+<a aria-label="返回报名信息" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" href="form.html" id="backLink">
+<iconify-icon class="text-[20px] text-[#2A211B]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<h1 class="text-[17px] font-extrabold text-[#2A211B]">购课单</h1>
+<button aria-label="联系课程老师" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" onclick="openSheet('serviceSheet')" type="button">
+<iconify-icon class="text-[18px] text-[#2A211B]" icon="solar:headphones-round-bold"></iconify-icon>
+</button>
+</div>
+<div class="px-4 pb-3 flex gap-1.5">
+<div class="h-1 flex-1 rounded-full bg-[#FF4D2E]"></div>
+<div class="h-1 flex-1 rounded-full bg-[#FF4D2E]"></div>
+<div class="h-1 flex-1 rounded-full bg-[#EDE3D6]"></div>
+</div>
+</header>
+<!-- 主滚动区 -->
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden hide-scrollbar pb-4" id="mainScroll">
+<!-- 学员信息 -->
+<section class="mx-4 mt-2 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
+<iconify-icon class="text-[14px]" icon="solar:user-heart-bold"></iconify-icon>
+</span>
+<h2 class="text-[15px] font-extrabold text-[#2A211B]">学员信息</h2>
+</div>
+<div class="mt-3 flex items-center gap-3">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD75E] to-[#FF8A3D] text-[17px] font-black text-white ring-4 ring-[#FFF6EA]" id="studentInitial">念</div>
+<div class="min-w-0">
+<p class="truncate text-[15px] font-extrabold text-[#2A211B]" id="studentName">张念一</p>
+<p class="mt-0.5 text-[11px] text-[#8C8178]" id="studentMeta">中班 · 中二班</p>
+</div>
+</div>
+<div class="mt-3 space-y-2 rounded-2xl bg-[#FAF6F0] p-3">
+<div class="flex items-start justify-between gap-4 text-[12px]">
+<span class="shrink-0 text-[#A79A8C]">所在幼儿园</span>
+<span class="text-right font-semibold text-[#5B5048]" id="studentSchool">阳光雨露幼儿园 · 朝阳园</span>
+</div>
+<div class="flex items-start justify-between gap-4 text-[12px]">
+<span class="shrink-0 text-[#A79A8C]">家长手机号</span>
+<span class="font-semibold text-[#5B5048]" id="studentPhone">138****6688</span>
+</div>
+</div>
+<a class="mt-2.5 inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#FF6D38]" href="form.html" id="editLink">
+          信息有误？返回修改
+          <iconify-icon class="text-[13px]" icon="solar:alt-arrow-right-linear"></iconify-icon>
+</a>
+</section>
+<!-- 课程信息 -->
+<section class="mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex items-center justify-end">
+<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#FF4D2E]">
+<iconify-icon class="text-[12px]" icon="solar:clock-circle-bold"></iconify-icon>
+            名额保留 <span class="font-black tabular-nums" id="countdown">15:00</span>
+</span>
+</div>
+<h2 class="mt-1.5 text-[17px] font-extrabold leading-snug text-[#2A211B]">【剑桥启蒙】1V1 能力闯关评估（新生专享）</h2>
+<p class="mt-1.5 text-[11.5px] text-[#8C8178]">共 1 次课 · 1 课时 · 线上直播</p>
+<div class="mt-3 flex items-start gap-2 rounded-2xl bg-[#FAF6F0] px-3 py-2.5">
+<iconify-icon class="mt-0.5 shrink-0 text-[15px] text-[#FF6D38]" icon="solar:calendar-bold"></iconify-icon>
+<div>
+<p class="text-[12px] font-bold text-[#5B5048]">11月23日 · 周日 S1 上午 10:00-10:40</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">开课前 15 分钟可进入教室，请提前帮宝贝调试设备</p>
+</div>
+</div>
+<!-- 双主讲（中教 + 外教） -->
+<div class="mt-3 grid grid-cols-2 gap-2.5" id="teacherGrid">
+<div class="flex items-center gap-2.5 rounded-2xl bg-[#FAF6F0] p-2.5">
+<div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE2B0] to-[#FFB07A] text-[15px] font-black text-[#8A3D14] ring-2 ring-white">
+            林
+          </div>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-extrabold text-[#2A211B]">林晨</p>
+<span class="mt-0.5 inline-block rounded bg-[#FFF0E6] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF6D38]">中教主讲</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 rounded-2xl bg-[#FAF6F0] p-2.5">
+<div class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#CDE8FF] to-[#87C5FF] text-[15px] font-black text-[#184E8A] ring-2 ring-white">
+            E
+          </div>
+<div class="min-w-0">
+<p class="truncate text-[13px] font-extrabold text-[#2A211B]">Emma</p>
+<span class="mt-0.5 inline-block rounded bg-[#EAF4FF] px-1.5 py-0.5 text-[9.5px] font-bold text-[#1D6FD8]">外教老师</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 课程详情长图 -->
+<section class="mx-4 mt-3 overflow-hidden rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex items-center gap-2 mb-3">
+<span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
+<iconify-icon class="text-[14px]" icon="solar:notebook-bold"></iconify-icon>
+</span>
+<h2 class="text-[15px] font-extrabold text-[#2A211B]">课程详情</h2>
+</div>
+<div class="overflow-hidden rounded-2xl border border-[#F5E7D6] bg-gradient-to-b from-[#FF8B47] via-[#FFF6E8] to-[#FFFDF9]">
+<div class="px-4 pt-5 pb-4 text-center text-white bg-gradient-to-br from-[#FF7A3D] to-[#FF4D2E]">
+<span class="inline-block rounded-full bg-white/20 px-2.5 py-0.5 text-[10px] font-bold">面向小 / 中 / 大班学员</span>
+<h3 class="mt-2 text-[20px] font-black leading-tight">启蒙 1V1 能力闯关评估</h3>
+<p class="mt-1 text-[11px] text-white/90">趣味互动 · 多维测评 · 专属启蒙建议</p>
+</div>
+<div class="p-3.5 space-y-3">
+<div class="rounded-2xl bg-white p-3.5 shadow-sm">
+<p class="text-center text-[13px] font-extrabold text-[#2A211B]">为什么要参加能力评估？</p>
+<div class="mt-2.5 grid grid-cols-2 gap-2 text-[11px] text-[#5B5048]">
+<div class="flex items-center gap-1.5 rounded-xl bg-[#FFF8F0] px-2.5 py-2"><span class="text-[#FF4D2E] font-bold">✓</span>1V1 定制学习规划</div>
+<div class="flex items-center gap-1.5 rounded-xl bg-[#FFF8F0] px-2.5 py-2"><span class="text-[#FF4D2E] font-bold">✓</span>幼小衔接查漏补缺</div>
+<div class="flex items-center gap-1.5 rounded-xl bg-[#FFF8F0] px-2.5 py-2"><span class="text-[#FF4D2E] font-bold">✓</span>趣味化游戏闯关</div>
+<div class="flex items-center gap-1.5 rounded-xl bg-[#FFF8F0] px-2.5 py-2"><span class="text-[#FF4D2E] font-bold">✓</span>八大能力详细分析</div>
+</div>
+</div>
+<div class="rounded-2xl bg-white p-3.5 shadow-sm">
+<p class="text-center text-[13px] font-extrabold text-[#2A211B]">评估内容一览</p>
+<div class="mt-2.5 divide-y divide-[#F5EDE2] rounded-xl border border-[#F5EDE2] text-[11px]">
+<div class="grid grid-cols-3 bg-[#FFF5E6] px-2.5 py-2 font-bold text-[#7A3B0B]"><span>板块</span><span class="col-span-2">核心能力</span></div>
+<div class="grid grid-cols-3 px-2.5 py-2 text-[#5B5048]"><span class="font-bold">语文</span><span class="col-span-2">识字、阅读、表达、文化</span></div>
+<div class="grid grid-cols-3 px-2.5 py-2 text-[#5B5048]"><span class="font-bold">数学</span><span class="col-span-2">计算、图形、逻辑、应用</span></div>
+<div class="grid grid-cols-3 px-2.5 py-2 text-[#5B5048]"><span class="font-bold">英语</span><span class="col-span-2">字母、词汇、句型、口语</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 费用明细 -->
+<section class="mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
+<iconify-icon class="text-[14px]" icon="solar:ticket-sale-bold"></iconify-icon>
+</span>
+<h2 class="text-[15px] font-extrabold text-[#2A211B]">费用明细</h2>
+</div>
+<div class="mt-3 space-y-2.5 text-[12.5px]">
+<div class="flex items-center justify-between">
+<span class="font-bold text-[#2A211B]">课程价格</span>
+<span class="text-[16px] font-black text-[#FF2E1F]">¥<span id="finalPrice">99</span></span>
+</div>
+</div>
+<p class="mt-3 flex items-center gap-1 text-[10px] text-[#14945F]">
+<iconify-icon class="text-[12px]" icon="solar:shield-check-bold"></iconify-icon>
+          支持开课前随时退款，缴费后名额即刻锁定
+        </p>
+</section>
+<p class="mt-4 mb-2 text-center text-[10px] text-[#B8AC9F]">— 没有更多了 —</p>
+</main>
+<!-- 底部操作栏 -->
+<footer class="shrink-0 border-t border-[#F0E7DC] bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+<div class="flex items-center gap-3">
+<div class="min-w-0 flex-1">
+<div class="flex items-baseline gap-1">
+<span class="text-[11px] text-[#6B6058]">合计</span>
+<span class="text-[13px] font-black text-[#FF2E1F]">¥</span>
+<span class="text-[25px] font-black leading-none text-[#FF2E1F]" id="bottomTotal">99</span>
+</div>
+<p class="mt-0.5 truncate text-[10px] text-[#A79A8C]">支持开课前随时退款</p>
+</div>
+<button class="h-12 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] px-7 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.3)] transition active:scale-[0.98]" id="payOpenBtn" onclick="openSheet('paySheet')" type="button">
+          确认支付
+        </button>
+</div>
+</footer>
+<!-- 支付弹层 -->
+<div class="hidden absolute inset-0 z-50" id="paySheet">
+<div class="absolute inset-0 bg-black/40" data-close="paySheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div id="paySheetHead">
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">确认支付</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('paySheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<p class="mt-1 text-[10.5px] text-[#A79A8C]">请确认金额并完成支付，支付结果以系统通知为准</p>
+<div class="mt-4 flex items-end justify-center rounded-2xl bg-[#FFF8F1] py-4">
+<span class="mb-1 text-[15px] font-black text-[#FF2E1F]">¥</span>
+<span class="text-[38px] font-black leading-none text-[#FF2E1F]" id="payAmount">—</span>
+</div>
+<div class="mt-4 flex items-center gap-3 rounded-2xl border border-[#FFD8C9] bg-[#FFF9F5] px-3.5 py-3">
+<span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#22C55E] text-white">
+<iconify-icon class="text-[17px]" icon="solar:chat-round-line-bold"></iconify-icon>
+</span>
+<div class="flex-1">
+<p class="text-[12.5px] font-bold text-[#2A211B]">微信支付</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">推荐使用，支付后立即锁定名额</p>
+</div>
+<span class="flex h-5 w-5 items-center justify-center rounded-full bg-[#FF4D2E]">
+<iconify-icon class="text-[13px] text-white" icon="solar:check-read-linear"></iconify-icon>
+</span>
+</div>
+<button class="mt-4 h-12 w-full rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.28)] transition active:scale-[0.99] disabled:opacity-60" id="payBtn" type="button">
+<span id="payBtnText">立即支付 ¥99</span>
+</button>
+<button class="mt-2 w-full py-1 text-[10px] text-[#B8AC9F] underline underline-offset-2" onclick="payFailed()" type="button">原型演示：模拟支付失败</button>
+<p class="mt-1 text-center text-[9.5px] text-[#C0B4A7]">支付即表示同意《购课协议》，支持开课前随时退款</p>
+</div>
+<div class="hidden py-10 text-center" id="payLoading">
+<iconify-icon class="animate-spin text-[32px] text-[#FF4D2E]" icon="solar:refresh-bold"></iconify-icon>
+<p class="mt-3 text-[13px] font-bold text-[#2A211B]">正在确认支付结果…</p>
+<p class="mt-1 text-[10.5px] text-[#A79A8C]">请稍候，不要关闭页面</p>
+</div>
+</div>
+</div>
+<!-- 优惠券弹层 -->
+<div class="hidden absolute inset-0 z-50" id="couponSheet">
+<div class="absolute inset-0 bg-black/40" data-close="couponSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">优惠明细</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('couponSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="mt-4 rounded-2xl bg-[#FAF6F0] p-3.5">
+<div class="flex items-center justify-between text-[12px]">
+<div>
+<p class="font-bold text-[#2A211B]">新生专享立减</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">报名本课程自动抵扣</p>
+</div>
+<span class="font-black text-[#FF4D2E]">-¥100</span>
+</div>
+<div class="my-3 h-px bg-[#EDE3D6]"></div>
+<div class="flex items-center justify-between gap-3">
+<div>
+<p class="font-bold text-[#2A211B]">50 元新生优惠券</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">限本单使用，可与新生立减叠加</p>
+</div>
+<button class="shrink-0 rounded-full bg-[#FF4D2E] px-3.5 py-1.5 text-[11px] font-bold text-white active:scale-95 transition" id="sheetCouponBtn" onclick="applyCoupon()" type="button">领取</button>
+</div>
+</div>
+<p class="mt-3 flex items-start gap-1 text-[10px] leading-relaxed text-[#A79A8C]">
+<iconify-icon class="mt-0.5 shrink-0 text-[12px]" icon="solar:info-circle-linear"></iconify-icon>
+          优惠券仅限本次报名使用，不与其他折扣活动同享；退款时按实付金额原路退回。
+        </p>
+<button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('couponSheet')" type="button">我知道了</button>
+</div>
+</div>
+<!-- 老师介绍弹层 -->
+<div class="hidden absolute inset-0 z-50" id="teacherSheet">
+<div class="absolute inset-0 bg-black/40" data-close="teacherSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">主讲老师</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('teacherSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="mt-4 flex items-center gap-3">
+<div class="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE2B0] to-[#FFB07A] text-[20px] font-black text-[#8A3D14] ring-4 ring-[#FFF6EA]">林</div>
+<div>
+<div class="flex items-center gap-1.5">
+<p class="text-[16px] font-extrabold text-[#2A211B]">林晨</p>
+<span class="rounded bg-[#FFF0E6] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF6D38]">线上主讲</span>
+</div>
+<p class="mt-1 text-[10.5px] text-[#A79A8C]">剑桥少儿英语 6 年教龄 · 发音清晰，擅长启蒙</p>
+</div>
+</div>
+<div class="mt-3 flex flex-wrap gap-1.5">
+<span class="rounded-full bg-[#FFF3EA] px-2.5 py-1 text-[10px] font-semibold text-[#FF6D38]">耐心有亲和力</span>
+<span class="rounded-full bg-[#EAF7F0] px-2.5 py-1 text-[10px] font-semibold text-[#14945F]">游戏化课堂</span>
+<span class="rounded-full bg-[#F3F0FF] px-2.5 py-1 text-[10px] font-semibold text-[#6B5BD2]">课后反馈细致</span>
+</div>
+<p class="mt-3 rounded-2xl bg-[#FAF6F0] p-3 text-[11px] leading-relaxed text-[#6B6058]">
+          林晨老师会把每一次评估变成一场小小的探险：用绘本故事带宝贝开口，用闯关游戏观察听说反应，再用一份清晰的学习报告告诉家长，下一步可以怎么陪宝贝启蒙。
+        </p>
+<button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('teacherSheet'); showToast('试听片段将在添加老师后发送')" type="button">获取免费试听片段</button>
+</div>
+</div>
+<!-- 客服弹层 -->
+<div class="hidden absolute inset-0 z-50" id="serviceSheet">
+<div class="absolute inset-0 bg-black/40" data-close="serviceSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">课程咨询</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('serviceSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<p class="mt-3 text-[11.5px] leading-relaxed text-[#6B6058]">对课程时间、上课方式或学员信息有疑问，可以联系课程顾问，我们会在 9:00-21:00 为您解答。</p>
+<div class="mt-4 flex items-center gap-3 rounded-2xl bg-[#FAF6F0] p-3.5">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF0E6] text-[#FF6D38]">
+<iconify-icon class="text-[18px]" icon="solar:phone-calling-bold"></iconify-icon>
+</span>
+<div class="flex-1">
+<p class="text-[10px] text-[#A79A8C]">课程顾问热线</p>
+<p class="mt-0.5 text-[14px] font-extrabold text-[#2A211B]">400-890-1234</p>
+</div>
+<button class="rounded-full border border-[#FFC7B3] px-3 py-1.5 text-[10.5px] font-bold text-[#FF4D2E]" onclick="copyText('400-890-1234')" type="button">复制</button>
+</div>
+<button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('serviceSheet')" type="button">继续支付</button>
+</div>
+</div>
+<!-- 轻提示 -->
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#2A211B]/92 px-4 py-2 text-center text-[11.5px] font-medium leading-snug text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+</div>
+<script>
+    const query = new URLSearchParams(window.location.search);
+    const student = {
+      name: query.get("name") || "张念一",
+      school: query.get("school") || "阳光雨露幼儿园 · 朝阳园",
+      grade: query.get("grade") || "中班",
+      cls: query.get("cls") || "中二班",
+      phone: query.get("phone") || "13800006688"
+    };
+
+    const studentName = document.getElementById("studentName");
+    const studentMeta = document.getElementById("studentMeta");
+    const studentSchool = document.getElementById("studentSchool");
+    const studentPhone = document.getElementById("studentPhone");
+    const studentInitial = document.getElementById("studentInitial");
+
+    studentName.textContent = student.name;
+    studentMeta.textContent = student.grade + " · " + student.cls;
+    studentSchool.textContent = student.school;
+    studentPhone.textContent = student.phone.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
+    studentInitial.textContent = student.name.slice(0, 1);
+
+    const backLink = document.getElementById("backLink");
+    const editLink = document.getElementById("editLink");
+    const carryQuery = window.location.search || "";
+    backLink.href = "form.html" + carryQuery;
+    editLink.href = "form.html" + carryQuery;
+
+    const BASE_PRICE = 199;
+    const NEW_DISCOUNT = 100;
+    const amountFromUrl = parseInt(query.get("amount") || "", 10);
+    let total = Number.isNaN(amountFromUrl) ? BASE_PRICE - NEW_DISCOUNT : amountFromUrl;
+    let orderNo = "LD" + Date.now().toString().slice(-10);
+
+    const finalPrice = document.getElementById("finalPrice");
+    const bottomTotal = document.getElementById("bottomTotal");
+    const payAmount = document.getElementById("payAmount");
+    const payBtnText = document.getElementById("payBtnText");
+
+    function renderPrice() {
+      finalPrice.textContent = total;
+      bottomTotal.textContent = total;
+      payAmount.textContent = total;
+      payBtnText.textContent = "立即支付 ¥" + total;
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function openSheet(id) {
+      const sheet = document.getElementById(id);
+      if (sheet) sheet.classList.remove("hidden");
+    }
+
+    function closeSheet(id) {
+      const sheet = document.getElementById(id);
+      if (sheet) sheet.classList.add("hidden");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((el) => {
+      el.addEventListener("click", () => closeSheet(el.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll("[data-acc]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const panel = btn.nextElementSibling;
+        const chevron = btn.querySelector("[data-chevron]");
+        panel.classList.toggle("hidden");
+        if (chevron) chevron.classList.toggle("rotate-180");
+      });
+    });
+
+    function applyCoupon() {
+      if (couponUsed) {
+        showToast("50 元新生券已使用");
+        return;
+      }
+      couponUsed = true;
+      total = BASE_PRICE - NEW_DISCOUNT - COUPON_VALUE;
+      renderPrice();
+      couponFloat.classList.add("hidden");
+      showToast("50 元新生券已抵扣，实付 ¥" + total);
+      closeSheet("couponSheet");
+    }
+
+    const countdownEl = document.getElementById("countdown");
+    let remainSeconds = 15 * 60;
+    setInterval(() => {
+      if (remainSeconds > 0) remainSeconds -= 1;
+      const m = String(Math.floor(remainSeconds / 60)).padStart(2, "0");
+      const s = String(remainSeconds % 60).padStart(2, "0");
+      countdownEl.textContent = m + ":" + s;
+    }, 1000);
+
+    const payBtn = document.getElementById("payBtn");
+    const payLoading = document.getElementById("payLoading");
+    const paySheetHead = document.getElementById("paySheetHead");
+
+    payBtn.addEventListener("click", () => {
+      payBtn.disabled = true;
+      paySheetHead.classList.add("hidden");
+      payLoading.classList.remove("hidden");
+      setTimeout(() => {
+        const params = new URLSearchParams({
+          status: "success",
+          name: student.name,
+          grade: student.grade,
+          cls: student.cls,
+          amount: String(total),
+          school: student.school,
+          phone: student.phone,
+          order: orderNo
+        });
+        window.location.href = "wecom.html?" + params.toString();
+      }, 1100);
+    });
+
+    function payFailed() {
+      closeSheet("paySheet");
+      showToast("支付未完成，可在待付款中继续支付，或前往乐读APP继续支付");
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("已复制：" + text);
+        }).catch(() => {
+          showToast("长按可复制：" + text);
+        });
+      } else {
+        showToast("长按可复制：" + text);
+      }
+    }
+
+    renderPrice();
+  </script>
+</body>
+</html>

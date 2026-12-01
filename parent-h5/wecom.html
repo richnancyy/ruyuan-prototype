@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>报名结果 · 添加主讲老师</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hide-scrollbar { scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .qr-bg {
+      background-color: #ffffff;
+      background-image: radial-gradient(#2A211B 1.6px, transparent 1.7px);
+      background-size: 8px 8px;
+    }
+    .qr-finder {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      padding: 3px;
+      background: #ffffff;
+    }
+    .qr-finder > div {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border: 5px solid #2A211B;
+      border-radius: 4px;
+    }
+    .qr-finder > div::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 2px;
+      background: #2A211B;
+    }
+    html.full-shot, html.full-shot body { display: block !important; width: 393px !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #F6F1E9 !important; }
+    html.full-shot body > div { width: 393px !important; max-width: 393px !important; height: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; }
+    html.full-shot #mainScroll { overflow: visible !important; flex: none !important; }
+  </style>
+  <script>if (location.search.includes('full=1')) document.documentElement.classList.add('full-shot');</script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#E9E2D8]">
+<div class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[#F6F1E9] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]">
+<!-- 顶部状态栏 -->
+<div class="h-11 shrink-0 px-5 flex items-end pb-1 justify-between text-[13px] font-semibold text-[#2A211B] bg-[#FDFBF7]">
+<span class="tracking-wide">9:41</span>
+<div class="flex items-center gap-1.5">
+<iconify-icon class="text-[14px]" icon="solar:signal-bold"></iconify-icon>
+<iconify-icon class="text-[14px]" icon="solar:wi-fi-bold"></iconify-icon>
+<iconify-icon class="text-[17px]" icon="solar:battery-charge-bold"></iconify-icon>
+</div>
+</div>
+<!-- 导航栏 -->
+<header class="shrink-0 bg-[#FDFBF7]">
+<div class="h-12 px-4 flex items-center justify-between">
+<a aria-label="返回购课单" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" href="payment.html" id="backLink">
+<iconify-icon class="text-[20px] text-[#2A211B]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<h1 class="text-[17px] font-extrabold text-[#2A211B]">乐读</h1>
+<button aria-label="联系客服" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" onclick="openSheet('otherSheet')" type="button">
+<iconify-icon class="text-[18px] text-[#2A211B]" icon="solar:headphones-round-bold"></iconify-icon>
+</button>
+</div>
+</header>
+<!-- 主滚动区 -->
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden hide-scrollbar pb-4" id="mainScroll">
+<!-- 支付成功态 + 课程摘要 -->
+<section class="mx-4 mt-2 rounded-[24px] bg-white p-5 shadow-[0_10px_30px_rgba(140,90,40,0.06)]" id="successPanel">
+<div class="text-center">
+<div class="inline-flex items-center gap-1.5">
+<iconify-icon class="text-[24px] text-[#17B26A]" icon="solar:check-circle-bold"></iconify-icon>
+<h2 class="text-[19px] font-black tracking-tight text-[#2A211B]">您已报名成功！</h2>
+</div>
+<div>
+<button class="mt-2.5 inline-flex h-8 items-center gap-1 rounded-full border border-[#EADFD2] px-4 text-[11.5px] font-bold text-[#5B5048] active:scale-95 transition" onclick="openSheet('orderSheet')" type="button">
+          查看订单
+        </button>
+</div>
+</div>
+<div class="mt-4 rounded-2xl bg-[#FAF6F0] p-3.5 text-left">
+<div class="flex items-start gap-1.5">
+<span class="mt-0.5 shrink-0 rounded bg-[#FF6D38] px-1.5 py-0.5 text-[10px] font-black text-white" id="courseGrade">中班</span>
+<h3 class="text-[14px] font-extrabold leading-snug text-[#2A211B]">【剑桥启蒙】1V1 能力闯关评估（新生专享）</h3>
+</div>
+<p class="mt-1.5 text-[11px] text-[#6B6058]">课程内容：绘本互动与听说能力测评</p>
+<p class="mt-0.5 text-[11px] text-[#6B6058]">直播时间：11月23日 · 周日 S1 上午 10:00-10:40</p>
+</div>
+</section>
+<!-- 支付失败态 -->
+<section class="hidden mx-4 mt-1 rounded-[24px] bg-white p-5 text-center shadow-[0_10px_30px_rgba(140,90,40,0.06)]" id="failPanel">
+<div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF1E8]">
+<iconify-icon class="text-[34px] text-[#FF7A2F]" icon="solar:danger-triangle-bold"></iconify-icon>
+</div>
+<h2 class="mt-2.5 text-[21px] font-black tracking-tight text-[#2A211B]">支付未完成</h2>
+<p class="mt-1.5 text-[11.5px] leading-relaxed text-[#8C8178]" id="failReason">微信支付已取消或超时<br/>课程名额仍为您保留，请尽快完成支付</p>
+<div class="mt-3 inline-flex items-center gap-1 rounded-full bg-[#FFF7EC] px-3 py-1.5 text-[10.5px] font-bold text-[#B07A16]">
+<iconify-icon class="text-[13px]" icon="solar:clock-circle-bold"></iconify-icon>
+          名额保留 <span class="tabular-nums" id="failCountdown">14:32</span>
+</div>
+<div class="mt-4 flex items-center justify-between rounded-2xl bg-[#FAF6F0] px-4 py-3">
+<span class="text-[11.5px] text-[#8C8178]">待支付金额</span>
+<span class="text-[18px] font-black text-[#FF2E1F]">¥<span id="failAmount">99</span></span>
+</div>
+<button class="mt-3 h-12 w-full rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.28)] active:scale-[0.99] transition" onclick="goPay()" type="button">重新支付</button>
+<button class="mt-2 h-10 w-full rounded-2xl border border-[#EADFD2] text-[12px] font-bold text-[#6B6058] active:scale-[0.99] transition" onclick="openSheet('otherSheet')" type="button">联系客服</button>
+<p class="mt-2 text-[9.5px] leading-relaxed text-[#B8AC9F]">如已扣款仍未到账，请勿重复支付，联系客服核实处理</p>
+</section>
+<!-- 课前准备 / 企微添加 -->
+<div id="prepWrap">
+<section class="mx-4 mt-3 rounded-[24px] border border-[#FFE7B8] bg-gradient-to-b from-[#FFF3D6] to-[#FFFBF2] p-3 shadow-[0_10px_28px_rgba(190,140,60,0.10)]">
+<div class="flex items-center justify-between px-1 pb-2.5">
+<div class="flex items-center gap-1.5">
+<span class="-rotate-2 rounded-lg bg-[#FF4D2E] px-2.5 py-1 text-[12px] font-black text-white shadow-[0_3px_8px_rgba(255,77,46,0.25)]">课前准备</span>
+<span class="text-[10px] font-semibold text-[#B08B50]">添加老师，别错过上课通知</span>
+</div>
+<span class="flex h-7 w-7 items-center justify-center rounded-full bg-white/70 text-[#FFB13D]">
+<iconify-icon class="text-[15px]" icon="solar:star-bold"></iconify-icon>
+</span>
+</div>
+<div class="rounded-[20px] bg-white px-4 pb-4 pt-5">
+<!-- 线上主讲老师 -->
+<div class="text-center">
+<div class="relative mx-auto h-16 w-16">
+<div class="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE2B0] to-[#FFB07A] text-[23px] font-black text-[#8A3D14] ring-4 ring-[#FFF6EA]">林</div>
+<span class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-[#17B26A]">
+<iconify-icon class="text-[11px] text-white" icon="solar:check-read-linear"></iconify-icon>
+</span>
+</div>
+<div class="mt-2 flex items-center justify-center gap-1.5">
+<p class="text-[17px] font-black text-[#2A211B]">林晨</p>
+<span class="rounded bg-[#FFF0E6] px-1.5 py-0.5 text-[9.5px] font-bold text-[#FF6D38]">线上主讲</span>
+<span class="rounded bg-[#EAF7F0] px-1.5 py-0.5 text-[9.5px] font-bold text-[#14945F]">授课老师</span>
+</div>
+<p class="mt-1 text-[10.5px] text-[#A79A8C]">剑桥少儿英语 6 年教龄 · 耐心有亲和力</p>
+</div>
+<!-- 二维码占位 -->
+<div class="relative mx-auto mt-4 h-[168px] w-[168px] rounded-[18px] border border-[#F1E7DA] bg-white p-3 shadow-[0_8px_20px_rgba(160,120,60,0.10)]">
+<div class="qr-bg relative h-full w-full overflow-hidden rounded-[6px]">
+<div class="qr-finder left-0 top-0"><div></div></div>
+<div class="qr-finder right-0 top-0"><div></div></div>
+<div class="qr-finder bottom-0 left-0"><div></div></div>
+<div class="absolute bottom-1 right-1 h-4 w-4 bg-[#2A211B]"></div>
+<div class="absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-[#FF4D2E]">
+<iconify-icon class="text-[17px] text-white" icon="solar:book-bookmark-bold"></iconify-icon>
+</div>
+</div>
+</div>
+<p class="mt-2.5 text-center text-[11px] font-semibold text-[#5B5048]">长按识别二维码，添加林晨老师</p>
+<p class="mt-0.5 text-center text-[9.5px] text-[#B8AC9F]">老师专属活码 · 添加后请发送宝贝姓名</p>
+<div class="my-4 flex items-center gap-2">
+<span class="h-px flex-1 bg-[#F0E7DA]"></span>
+<span class="text-[10px] text-[#A79A8C]">成功添加老师，您将获得</span>
+<span class="h-px flex-1 bg-[#F0E7DA]"></span>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="text-center">
+<div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF3E8] text-[#FF7A3D]">
+<iconify-icon class="text-[21px]" icon="solar:book-2-bold"></iconify-icon>
+</div>
+<p class="mt-1.5 text-[10.5px] font-semibold text-[#5B5048]">学习资料</p>
+</div>
+<div class="text-center">
+<div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF3E8] text-[#FF7A3D]">
+<iconify-icon class="text-[21px]" icon="solar:chat-round-dots-bold"></iconify-icon>
+</div>
+<p class="mt-1.5 text-[10.5px] font-semibold text-[#5B5048]">课程答疑</p>
+</div>
+<div class="text-center">
+<div class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF3E8] text-[#FF7A3D]">
+<iconify-icon class="text-[21px]" icon="solar:users-group-rounded-bold"></iconify-icon>
+</div>
+<p class="mt-1.5 text-[10.5px] font-semibold text-[#5B5048]">班群服务</p>
+</div>
+</div>
+<button class="mt-4 flex w-full items-center justify-center gap-1 rounded-xl bg-[#FFF8EC] py-2.5 text-[10.5px] font-semibold text-[#B08B50] active:scale-[0.99] transition" onclick="openSheet('otherSheet')" type="button">
+              其他添加方式
+              <iconify-icon class="text-[13px]" icon="solar:alt-arrow-right-linear"></iconify-icon>
+</button>
+</div>
+</section>
+<!-- 如何找到课程入口 -->
+<section class="mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex justify-center">
+<span class="rounded-lg bg-[#FFE9E4] px-3 py-1.5 text-[12.5px] font-black text-[#FF4D2E]">如何找到课程入口</span>
+</div>
+<p class="mt-3 text-[11.5px] leading-relaxed text-[#6B6058]">
+            打开「乐读」App，点击底部
+            <span class="font-bold text-[#FF4D2E]">学习</span>
+            ，在
+            <span class="font-bold text-[#FF4D2E]">短期课</span>
+            分类中找到已报名的课程，开课前 15 分钟即可进入教室。
+          </p>
+<div class="mt-3 overflow-hidden rounded-2xl border border-[#EFE5D8] bg-[#F7F3EC]">
+<div class="flex items-center gap-3 border-b border-[#EFE5D8] bg-white px-3 py-2.5 text-[10px] text-[#A79A8C]">
+<span>长期班</span>
+<span class="relative font-black text-[#FF4D2E]">
+                短期课
+                <span class="absolute -bottom-2.5 left-0 h-0.5 w-full rounded-full bg-[#FF4D2E]"></span>
+</span>
+<span>小灶课</span>
+<span class="ml-auto text-[9px]">学习中 ▾   科目 ▾</span>
+</div>
+<div class="p-2.5">
+<div class="rounded-xl bg-white p-3 shadow-sm">
+<div class="flex items-center gap-1.5">
+<span class="rounded bg-[#FF6D38] px-1.5 py-0.5 text-[9px] font-bold text-white">英语</span>
+<span class="rounded bg-[#EAF7F0] px-1.5 py-0.5 text-[9px] font-bold text-[#14945F]">已报名</span>
+</div>
+<p class="mt-1.5 text-[11px] font-extrabold text-[#2A211B]">剑桥启蒙 1V1 能力闯关评估</p>
+<p class="mt-0.5 text-[9.5px] text-[#A79A8C]">11月23日 · 周日 10:00-10:40</p>
+<div class="mt-2 flex items-center gap-1.5 border-t border-[#F2EADF] pt-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFE2B0] text-[9px] font-black text-[#8A3D14]">林</span>
+<span class="text-[9.5px] text-[#6B6058]">林晨 · 授课老师</span>
+<span class="ml-auto rounded-full bg-[#FFF0E6] px-2 py-1 text-[9px] font-bold text-[#FF4D2E]">查看课程</span>
+</div>
+</div>
+</div>
+<div class="flex justify-around border-t border-[#EFE5D8] bg-white px-2 py-2 text-[9px] text-[#A79A8C]">
+<span class="flex flex-col items-center gap-0.5">
+<iconify-icon class="text-[16px]" icon="solar:home-smile-bold"></iconify-icon>
+                首页
+              </span>
+<span class="flex flex-col items-center gap-0.5 font-bold text-[#FF4D2E]">
+<iconify-icon class="text-[16px]" icon="solar:play-circle-bold"></iconify-icon>
+                学习
+              </span>
+<span class="flex flex-col items-center gap-0.5">
+<iconify-icon class="text-[16px]" icon="solar:user-circle-bold"></iconify-icon>
+                我的
+              </span>
+</div>
+</div>
+<p class="mt-2.5 flex items-center gap-1 text-[10px] text-[#A79A8C]">
+<iconify-icon class="text-[12px] text-[#FF7A3D]" icon="solar:bell-bing-bold"></iconify-icon>
+            开课前 1 小时会通过短信与班群提醒，请留意通知
+          </p>
+</section>
+</div>
+<!-- 失败态帮助 -->
+<section class="hidden mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]" id="failHelp">
+<div class="flex items-center gap-2">
+<span class="flex h-6 w-6 items-center justify-center rounded-lg bg-[#FFF0E6] text-[#FF6D38]">
+<iconify-icon class="text-[14px]" icon="solar:question-circle-bold"></iconify-icon>
+</span>
+<h3 class="text-[14px] font-extrabold text-[#2A211B]">支付遇到问题？</h3>
+</div>
+<div class="mt-3 space-y-2.5 text-[11px] leading-relaxed text-[#6B6058]">
+<p class="flex gap-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF3EA] text-[9px] font-bold text-[#FF6D38]">1</span>
+            若支付时网络中断，请返回本页点击「重新支付」，名额会继续为您保留。
+          </p>
+<p class="flex gap-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF3EA] text-[9px] font-bold text-[#FF6D38]">2</span>
+            若已扣款但订单仍显示未支付，请勿重复付款，联系客服核对支付流水。
+          </p>
+<p class="flex gap-2">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF3EA] text-[9px] font-bold text-[#FF6D38]">3</span>
+            超过保留时间未支付，名额将自动释放，可返回重新选择班级报名。
+          </p>
+</div>
+<button class="mt-3 flex w-full items-center justify-center gap-1 rounded-xl bg-[#FAF6F0] py-2.5 text-[11px] font-bold text-[#B07A16]" onclick="openSheet('otherSheet')" type="button">
+<iconify-icon class="text-[14px]" icon="solar:phone-calling-bold"></iconify-icon>
+          联系课程顾问 400-890-1234
+        </button>
+</section>
+<p class="mt-4 mb-2 text-center text-[10px] text-[#B8AC9F]">— 感谢您选择乐读剑桥启蒙课 —</p>
+</main>
+<!-- 底部操作栏 -->
+<footer class="shrink-0 border-t border-[#F0E7DC] bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+<button class="h-12 w-full rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] px-6 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.3)] transition active:scale-[0.98]" id="mainAction" type="button">
+          添加老师微信
+        </button>
+</footer>
+<!-- 订单弹层 -->
+<div class="hidden absolute inset-0 z-50" id="orderSheet">
+<div class="absolute inset-0 bg-black/40" data-close="orderSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">订单详情</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('orderSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="mt-4 rounded-2xl bg-[#FAF6F0] p-3.5">
+<div class="space-y-2.5 text-[11.5px]">
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">学员姓名</span><span class="font-semibold text-[#5B5048]" id="orderStudent">张念一</span></div>
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">所属班级</span><span class="font-semibold text-[#5B5048]" id="orderClass">中班 · 中二班</span></div>
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">课程名称</span><span class="text-right font-semibold text-[#5B5048]">剑桥启蒙 1V1 能力闯关评估</span></div>
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">订单编号</span><span class="font-semibold text-[#5B5048]" id="orderNoInSheet">LD202611200941</span></div>
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">支付时间</span><span class="font-semibold text-[#5B5048]" id="paidAt">11-20 09:41</span></div>
+<div class="flex justify-between gap-4"><span class="text-[#A79A8C]">支付方式</span><span class="font-semibold text-[#5B5048]">微信支付</span></div>
+<div class="my-1 h-px bg-[#EDE3D6]"></div>
+<div class="flex items-center justify-between">
+<span class="text-[#A79A8C]">实付金额</span>
+<span class="text-[18px] font-black text-[#FF2E1F]">¥<span id="orderAmountInSheet">99</span></span>
+</div>
+</div>
+</div>
+<p class="mt-2.5 flex items-center gap-1 text-[10px] text-[#14945F]">
+<iconify-icon class="text-[12px]" icon="solar:shield-check-bold"></iconify-icon>
+          订单已同步至学员档案，可随时联系老师开具凭证
+        </p>
+<div class="mt-4 flex gap-2">
+<button class="h-12 flex-1 rounded-2xl border border-[#EADFD2] text-[13px] font-bold text-[#6B6058]" onclick="openSheet('otherSheet')" type="button">联系客服</button>
+<button class="h-12 flex-[1.4] rounded-2xl bg-[#FF4D2E] text-[14px] font-extrabold text-white" onclick="closeSheet('orderSheet')" type="button">我知道了</button>
+</div>
+</div>
+</div>
+<!-- 添加老师弹层 -->
+<div class="hidden absolute inset-0 z-50" id="addSheet">
+<div class="absolute inset-0 bg-black/40" data-close="addSheet"></div>
+<div class="absolute inset-x-0 bottom-0 max-h-[92%] overflow-y-auto hide-scrollbar rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">添加主讲老师</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('addSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="mt-3 flex items-center gap-3 rounded-2xl bg-[#FAF6F0] p-3">
+<div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FFE2B0] to-[#FFB07A] text-[16px] font-black text-[#8A3D14]">林</div>
+<div>
+<p class="text-[13px] font-extrabold text-[#2A211B]">林晨</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">线上主讲 · 企业微信专属活码</p>
+</div>
+<span class="ml-auto rounded bg-[#FFF0E6] px-2 py-1 text-[9.5px] font-bold text-[#FF6D38]">授课老师</span>
+</div>
+<div class="mx-auto mt-3 h-[136px] w-[136px] rounded-[16px] border border-[#F1E7DA] bg-white p-2.5 shadow-[0_8px_20px_rgba(160,120,60,0.10)]">
+<div class="qr-bg relative h-full w-full overflow-hidden rounded-[5px]">
+<div class="qr-finder left-0 top-0 scale-[0.82] origin-top-left"><div></div></div>
+<div class="qr-finder right-0 top-0 origin-top-right scale-[0.82]"><div></div></div>
+<div class="qr-finder bottom-0 left-0 origin-bottom-left scale-[0.82]"><div></div></div>
+<div class="absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-[#FF4D2E]">
+<iconify-icon class="text-[15px] text-white" icon="solar:book-bookmark-bold"></iconify-icon>
+</div>
+</div>
+</div>
+<div class="mt-3 space-y-1.5">
+<p class="flex items-start gap-2 text-[10.5px] leading-relaxed text-[#6B6058]">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF0E6] text-[9px] font-bold text-[#FF6D38]">1</span>
+            长按保存二维码，打开微信「扫一扫」识别
+          </p>
+<p class="flex items-start gap-2 text-[10.5px] leading-relaxed text-[#6B6058]">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF0E6] text-[9px] font-bold text-[#FF6D38]">2</span>
+            添加时备注宝贝姓名，老师会更快通过
+          </p>
+<p class="flex items-start gap-2 text-[10.5px] leading-relaxed text-[#6B6058]">
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#FFF0E6] text-[9px] font-bold text-[#FF6D38]">3</span>
+            通过后老师将邀请您进入班级群
+          </p>
+</div>
+<button class="mt-4 h-12 w-full rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.28)] active:scale-[0.99] transition" onclick="finishAdd()" type="button">我已完成添加</button>
+<div class="mt-2 flex items-center justify-end px-1">
+<button class="text-[10px] font-semibold text-[#FF6D38]" onclick="openSheet('otherSheet')" type="button">其他添加方式 ›</button>
+</div>
+</div>
+</div>
+<!-- 其他添加方式弹层 -->
+<div class="hidden absolute inset-0 z-50" id="otherSheet">
+<div class="absolute inset-0 bg-black/40" data-close="otherSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">其他添加方式</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('otherSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="mt-3 space-y-2">
+<div class="flex items-center gap-3 rounded-2xl bg-[#FAF6F0] p-3">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF7F0] text-[#14945F]">
+<iconify-icon class="text-[18px]" icon="solar:chat-round-line-bold"></iconify-icon>
+</span>
+<div class="min-w-0 flex-1">
+<p class="text-[11.5px] font-bold text-[#2A211B]">老师企业微信号</p>
+<p class="mt-0.5 text-[10px] text-[#A79A8C]">linlaoshi_01（添加请备注宝贝姓名）</p>
+</div>
+<button class="shrink-0 rounded-full border border-[#FFC7B3] px-3 py-1.5 text-[10px] font-bold text-[#FF4D2E]" onclick="copyText('linlaoshi_01')" type="button">复制</button>
+</div>
+<button class="flex w-full items-center gap-3 rounded-2xl bg-[#FAF6F0] p-3 text-left" onclick="showToast('二维码已保存到相册（演示）')" type="button">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F3F0FF] text-[#6B5BD2]">
+<iconify-icon class="text-[18px]" icon="solar:download-minimalistic-bold"></iconify-icon>
+</span>
+<span class="flex-1">
+<span class="block text-[11.5px] font-bold text-[#2A211B]">保存老师二维码</span>
+<span class="mt-0.5 block text-[10px] text-[#A79A8C]">保存后可在微信「扫一扫」中从相册识别</span>
+</span>
+<iconify-icon class="text-[15px] text-[#B8AC9F]" icon="solar:alt-arrow-right-linear"></iconify-icon>
+</button>
+</div>
+<p class="mt-3 rounded-xl bg-[#FFFBF4] px-3 py-2 text-[9.5px] leading-relaxed text-[#A78A62]">
+          添加老师后，上课提醒、课程资料与班级群入口都会通过企业微信同步给您，请留意好友申请。
+        </p>
+</div>
+</div>
+<!-- 状态切换弹层（原型演示） -->
+<div class="hidden absolute inset-0 z-50" id="statusSheet">
+<div class="absolute inset-0 bg-black/40" data-close="statusSheet"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
+<div class="flex items-center justify-between">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">支付结果演示</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('statusSheet')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<p class="mt-1 text-[10.5px] text-[#A79A8C]">真实场景中，页面状态由后端支付结果决定。原型可在此切换查看两种状态。</p>
+<div class="mt-4 space-y-2">
+<button class="flex w-full items-center gap-3 rounded-2xl border border-[#EADFD2] p-3 text-left" id="demoSuccessBtn" onclick="switchDemo('success')" type="button">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAF7F0] text-[#17B26A]">
+<iconify-icon class="text-[20px]" icon="solar:check-circle-bold"></iconify-icon>
+</span>
+<span class="flex-1">
+<span class="block text-[12px] font-bold text-[#2A211B]">支付成功态</span>
+<span class="mt-0.5 block text-[10px] text-[#A79A8C]">显示报名成功、订单信息与老师二维码</span>
+</span>
+<span class="rounded-full bg-[#EAF7F0] px-2 py-1 text-[9px] font-bold text-[#14945F]" id="demoSuccessTag">当前</span>
+</button>
+<button class="flex w-full items-center gap-3 rounded-2xl border border-[#EADFD2] p-3 text-left" id="demoFailBtn" onclick="switchDemo('fail')" type="button">
+<span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF7A2F]">
+<iconify-icon class="text-[20px]" icon="solar:danger-triangle-bold"></iconify-icon>
+</span>
+<span class="flex-1">
+<span class="block text-[12px] font-bold text-[#2A211B]">支付失败态</span>
+<span class="mt-0.5 block text-[10px] text-[#A79A8C]">显示失败原因、名额倒计时与重新支付</span>
+</span>
+<span class="hidden rounded-full bg-[#FFF1E8] px-2 py-1 text-[9px] font-bold text-[#B07A16]" id="demoFailTag">当前</span>
+</button>
+</div>
+<button class="mt-4 h-11 w-full rounded-2xl bg-[#F6F1E9] text-[13px] font-bold text-[#6B6058]" onclick="closeSheet('statusSheet')" type="button">关闭</button>
+</div>
+</div>
+<!-- 轻提示 -->
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#2A211B]/92 px-4 py-2 text-center text-[11.5px] font-medium leading-snug text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+</div>
+<script>
+    const query = new URLSearchParams(window.location.search);
+    const state = {
+      status: query.get("status") === "fail" ? "fail" : "success",
+      name: query.get("name") || "张念一",
+      grade: query.get("grade") || "中班",
+      cls: query.get("cls") || "中二班",
+      amount: query.get("amount") || "99",
+      order: query.get("order") || "LD202611200941",
+      school: query.get("school") || "阳光雨露幼儿园 · 朝阳园",
+      phone: query.get("phone") || "",
+      coupon: query.get("coupon") || "0"
+    };
+
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("successName", state.name);
+    setText("footerName", state.name);
+    setText("courseGrade", state.grade);
+    setText("orderNo", state.order);
+    setText("orderNoInSheet", state.order);
+    setText("orderAmount", "¥" + state.amount);
+    setText("orderAmountInSheet", state.amount);
+    setText("failAmount", state.amount);
+    setText("orderStudent", state.name);
+    setText("orderClass", state.grade + " · " + state.cls);
+
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    document.getElementById("paidAt").textContent = pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+
+    const keepQuery = new URLSearchParams({
+      name: state.name,
+      grade: state.grade,
+      cls: state.cls,
+      school: state.school,
+      phone: state.phone
+    }).toString();
+    document.getElementById("backLink").href = "payment.html?" + keepQuery;
+
+    const successPanel = document.getElementById("successPanel");
+    const failPanel = document.getElementById("failPanel");
+    const prepWrap = document.getElementById("prepWrap");
+    const failHelp = document.getElementById("failHelp");
+    const mainAction = document.getElementById("mainAction");
+    const footerHint = document.getElementById("footerHint");
+    const demoSuccessBtn = document.getElementById("demoSuccessBtn");
+    const demoFailBtn = document.getElementById("demoFailBtn");
+    const demoSuccessTag = document.getElementById("demoSuccessTag");
+    const demoFailTag = document.getElementById("demoFailTag");
+    const mainScroll = document.getElementById("mainScroll");
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2200);
+    }
+
+    function openSheet(id) {
+      const sheet = document.getElementById(id);
+      if (sheet) sheet.classList.remove("hidden");
+    }
+
+    function closeSheet(id) {
+      const sheet = document.getElementById(id);
+      if (sheet) sheet.classList.add("hidden");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((el) => {
+      el.addEventListener("click", () => closeSheet(el.getAttribute("data-close")));
+    });
+
+    function setStatus(next) {
+      state.status = next;
+      const isSuccess = next === "success";
+      successPanel.classList.toggle("hidden", !isSuccess);
+      failPanel.classList.toggle("hidden", isSuccess);
+      prepWrap.classList.toggle("hidden", !isSuccess);
+      failHelp.classList.toggle("hidden", isSuccess);
+      mainAction.textContent = isSuccess ? "添加老师微信" : "重新支付";
+      if (footerHint) footerHint.textContent = isSuccess ? "添加老师后进入班级群，领取上课资料" : "名额保留中，请尽快完成支付";
+      demoSuccessBtn.classList.toggle("border-[#FF4D2E]", isSuccess);
+      demoSuccessBtn.classList.toggle("bg-[#FFFCF7]", isSuccess);
+      demoFailBtn.classList.toggle("border-[#FF7A2F]", !isSuccess);
+      demoFailBtn.classList.toggle("bg-[#FFFCF7]", !isSuccess);
+      demoSuccessTag.classList.toggle("hidden", !isSuccess);
+      demoFailTag.classList.toggle("hidden", isSuccess);
+    }
+
+    function switchDemo(next) {
+      setStatus(next);
+      closeSheet("statusSheet");
+      mainScroll.scrollTop = 0;
+      showToast(next === "success" ? "已切换到支付成功态" : "已切换到支付失败态");
+    }
+
+    mainAction.addEventListener("click", () => {
+      if (state.status === "fail") {
+        goPay();
+      } else {
+        openSheet("addSheet");
+      }
+    });
+
+    function goPay() {
+      const params = new URLSearchParams({
+        name: state.name,
+        grade: state.grade,
+        cls: state.cls,
+        school: state.school,
+        phone: state.phone,
+        coupon: state.coupon
+      });
+      window.location.href = "payment.html?" + params.toString();
+    }
+
+    function finishAdd() {
+      closeSheet("addSheet");
+      showToast("已记录添加意向，老师会尽快通过好友申请");
+      mainAction.textContent = "已提交，等待老师通过";
+      mainAction.classList.add("opacity-60");
+      mainAction.disabled = true;
+    }
+
+    let remainSeconds = 14 * 60 + 32;
+    setInterval(() => {
+      if (remainSeconds > 0) remainSeconds -= 1;
+      const m = String(Math.floor(remainSeconds / 60)).padStart(2, "0");
+      const s = String(remainSeconds % 60).padStart(2, "0");
+      document.getElementById("failCountdown").textContent = m + ":" + s;
+    }, 1000);
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("已复制：" + text);
+        }).catch(() => {
+          showToast("长按可复制：" + text);
+        });
+      } else {
+        showToast("长按可复制：" + text);
+      }
+    }
+
+    setStatus(state.status);
+  </script>
+</body>
+</html>

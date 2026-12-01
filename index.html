@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>入园产品 · 可交互原型演示</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1f2329;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .wrap{width:100%;max-width:460px;background:#fff;border-radius:20px;padding:28px 24px;box-shadow:0 12px 36px rgba(15,23,42,.08)}
+  h1{font-size:20px;font-weight:700;margin-bottom:6px}
+  .sub{font-size:13px;color:#646a73;margin-bottom:22px}
+  .card{display:block;text-decoration:none;color:inherit;background:#f8f9fb;border:1px solid #e6e8ec;border-radius:14px;padding:16px 18px;margin-bottom:12px;transition:all .15s}
+  .card:hover{border-color:#1677ff;background:#f0f7ff;transform:translateY(-1px)}
+  .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;margin-bottom:8px}
+  .tag.blue{background:#e6f4ff;color:#1677ff}
+  .tag.orange{background:#fff0e6;color:#ff4d2e}
+  .title{font-size:16px;font-weight:700;margin-bottom:4px}
+  .desc{font-size:12.5px;color:#646a73;line-height:1.5}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>入园产品 · 可交互原型演示</h1>
+    <p class="sub">支持手机与桌面端直接访问，演示数据均为本地虚拟数据</p>
+    <a class="card" href="./bd-link/">
+      <span class="tag blue">BD 端 · 入园 CRM</span>
+      <div class="title">报课链接完整流程原型</div>
+      <div class="desc">包含园所产品进展、盒子课与 OMO 授课账号管理、创建/修改/删除报课链接、用户行为数据与班级详情。</div>
+    </a>
+    <a class="card" href="./parent-h5/form.html">
+      <span class="tag orange">家长端 · H5 报名</span>
+      <div class="title">家长领课登记与报名表单原型</div>
+      <div class="desc">包含领课登记、手机号验证（含已有学员/5人上限弹窗）、购课单确认支付、报名成功与企微添加页。</div>
+    </a>
+  </main>
+</body>
+</html>
