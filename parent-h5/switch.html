@@ -29,7 +29,7 @@
 </div>
 <!-- 导航栏 -->
 <header class="h-11 shrink-0 bg-white px-4 flex items-center justify-between border-b border-[#F2F3F5]">
-<a aria-label="返回我的" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" href="myself.html" id="backLink">
+<a aria-label="返回领课登记" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" href="form.html" id="backLink">
 <iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
 </a>
 <h1 class="text-[16px] font-bold text-[#1F2329]">我的账户</h1>
@@ -78,6 +78,7 @@
 </button>
 
 <p class="mt-5 text-center text-[12px] text-[#8F959E]" id="limitTip">温馨提示：最多可关联5名学员</p>
+<button class="mt-6 h-11 w-full rounded-xl bg-white text-[13.5px] font-semibold text-[#646A73] shadow-sm" id="logoutSwitchBtn" type="button">切换登录账号</button>
 </main>
 
 <!-- 添加学员操作表 -->
@@ -150,7 +151,7 @@
     const q = new URLSearchParams(window.location.search);
     const from = q.get("from") || "form";
     const linkGrade = q.get("grade") || "中班";
-    document.getElementById("backLink").href = `myself.html?from=${encodeURIComponent(from)}&grade=${encodeURIComponent(linkGrade)}`;
+    document.getElementById("backLink").href = `form.html?scene=sync&grade=${encodeURIComponent(linkGrade)}`;
 
     let state = null;
     try { state = JSON.parse(sessionStorage.getItem("ld_h5_state") || "null"); } catch (e) {}
@@ -231,7 +232,12 @@
       if (target?.enrolled) { showToast("已报名本课程的学员不可解绑"); return; }
       state.students = state.students.filter(s => s.id !== id);
       saveState();
-      render();
+      document.getElementById("logoutSwitchBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("ld_h5_state");
+      window.location.href = `login.html?grade=${encodeURIComponent(linkGrade)}`;
+    });
+
+    render();
       showToast("已解绑学员");
     }
 
@@ -288,6 +294,11 @@
       state.students.push({ id: newId, name: "已有学员_" + acc.slice(-4), enrolled: false, cls: "", city: "北京市", grade: linkGrade, no: "9000 2620 2724 9901" });
       state.currentId = newId;
       returnToSource();
+    });
+
+    document.getElementById("logoutSwitchBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("ld_h5_state");
+      window.location.href = `login.html?grade=${encodeURIComponent(linkGrade)}`;
     });
 
     render();

@@ -402,7 +402,7 @@
 
     function openSwitchDrawerInForm() {
       sessionStorage.setItem("ld_h5_state", JSON.stringify({ loggedIn: true, phone: state.phone, currentId: state.currentId, students: state.students }));
-      window.location.href = `myself.html?from=form&grade=${encodeURIComponent(initialGrade)}`;
+      window.location.href = `switch.html?from=form&grade=${encodeURIComponent(initialGrade)}`;
     }
 
     function renderSwitchList() {
