@@ -95,7 +95,6 @@
 </span>
 <h3 class="text-[15px] font-extrabold text-[#2A211B]">宝贝信息</h3>
 </div>
-<span class="hidden text-[11px] font-semibold text-[#FF6D38]" id="formActionTip">提交后将更新当前学员信息</span>
 </div>
 <!-- 只读幼儿园 -->
 <div class="mt-4">
@@ -380,7 +379,6 @@
 
       document.getElementById("loginCard").classList.toggle("hidden", state.loggedIn);
       document.getElementById("loggedHeaderCard").classList.toggle("hidden", !state.loggedIn);
-      document.getElementById("formActionTip").classList.toggle("hidden", !state.loggedIn);
       nameInput.readOnly = !state.loggedIn;
 
       if (!state.loggedIn) {

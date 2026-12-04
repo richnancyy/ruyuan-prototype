@@ -140,6 +140,10 @@
 <script>
     const q = new URLSearchParams(window.location.search);
     const linkGrade = q.get("grade") || "中班";
+    if (q.get("view") === "create") {
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("createStudentView").classList.remove("hidden");
+    }
     let accMode = "new";
     let step = "phone"; // phone | code
     let selectedGrade = "";
