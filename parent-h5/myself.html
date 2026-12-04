@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>我的 · 乐读</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#E9E2D8]">
+<div class="relative w-full h-full max-w-[393px] max-h-[820px] bg-[#F7F8FA] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]">
+<!-- 顶部状态栏 -->
+<div class="h-11 shrink-0 px-5 flex items-end pb-1 justify-between text-[13px] font-semibold text-[#1F2329] bg-white">
+<span class="tracking-wide">9:41</span>
+<div class="flex items-center gap-1.5">
+<iconify-icon class="text-[14px]" icon="solar:signal-bold"></iconify-icon>
+<iconify-icon class="text-[14px]" icon="solar:wi-fi-bold"></iconify-icon>
+<iconify-icon class="text-[17px]" icon="solar:battery-charge-bold"></iconify-icon>
+</div>
+</div>
+<!-- 导航栏 -->
+<header class="h-11 shrink-0 bg-white px-4 flex items-center justify-between">
+<a aria-label="返回" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" href="form.html" id="backBtn">
+<iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<h1 class="text-[16px] font-bold text-[#1F2329]">我的</h1>
+<span class="w-8"></span>
+</header>
+
+<main class="flex-1 min-h-0 flex flex-col">
+<!-- 橙黄渐变学员横幅（点击进入切换学员 switch.html） -->
+<div class="bg-gradient-to-b from-[#FFE099] via-[#FFF0C7] to-[#F7F8FA] px-4 pt-5 pb-4">
+<a class="flex items-center gap-3.5 py-2 active:opacity-80 transition" href="switch.html" id="studentEntry">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white text-[22px] font-black text-[#FF6D38] shadow-sm" id="stuAvatar">张</div>
+<div class="min-w-0 flex-1">
+<p class="truncate text-[18px] font-bold text-[#1F2329]" id="stuName">张大宝</p>
+<p class="mt-0.5 text-[12px] text-[#646A73]" id="stuNo">编号：9000262027247860</p>
+</div>
+<iconify-icon class="text-[18px] text-[#646A73]" icon="solar:alt-arrow-right-linear"></iconify-icon>
+</a>
+
+<!-- 我的订单 -->
+<section class="mt-4 rounded-2xl bg-white p-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)]">
+<h2 class="text-[15px] font-bold text-[#1F2329]">我的订单</h2>
+<div class="mt-4 grid grid-cols-3 gap-2 text-center">
+<button class="flex flex-col items-center gap-2 py-1 active:scale-95 transition" onclick="showToast('购课单（演示）')" type="button">
+<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF5E6] text-[#FF9500]">
+<iconify-icon class="text-[22px]" icon="solar:cart-large-2-bold"></iconify-icon>
+</span>
+<span class="text-[12px] text-[#646A73]">购课单</span>
+</button>
+<button class="flex flex-col items-center gap-2 py-1 active:scale-95 transition" onclick="showToast('待付款订单（演示）')" type="button">
+<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF5E6] text-[#FF9500]">
+<iconify-icon class="text-[22px]" icon="solar:clock-square-bold"></iconify-icon>
+</span>
+<span class="text-[12px] text-[#646A73]">待付款</span>
+</button>
+<button class="flex flex-col items-center gap-2 py-1 active:scale-95 transition" onclick="window.location.href='orders.html'" type="button">
+<span class="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF5E6] text-[#FF9500]">
+<iconify-icon class="text-[22px]" icon="solar:wallet-money-bold"></iconify-icon>
+</span>
+<span class="text-[12px] text-[#646A73]">已付款</span>
+</button>
+</div>
+</section>
+</div>
+
+<div class="mt-auto px-4 pb-8">
+<button class="h-12 w-full rounded-xl bg-white text-[14px] font-semibold text-[#1F2329] shadow-sm active:scale-[0.99] transition" id="switchAccountBtn" type="button">切换账号</button>
+</div>
+</main>
+
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#1F2329]/90 px-4 py-2 text-center text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+</div>
+<script>
+    const q = new URLSearchParams(window.location.search);
+    const from = q.get("from") || "form";
+    const grade = q.get("grade") || "中班";
+    document.getElementById("backBtn").href = from === "payment" ? `payment.html?grade=${encodeURIComponent(grade)}` : `form.html?grade=${encodeURIComponent(grade)}`;
+    document.getElementById("studentEntry").href = `switch.html?from=${encodeURIComponent(from)}&grade=${encodeURIComponent(grade)}`;
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("ld_h5_state") || "null");
+      if (saved && saved.students && saved.students.length) {
+        const cur = saved.students.find(s => s.id === saved.currentId) || saved.students[0];
+        if (cur) {
+          document.getElementById("stuName").textContent = cur.name;
+          document.getElementById("stuAvatar").textContent = cur.name.slice(0, 1);
+          document.getElementById("stuNo").textContent = "编号：" + (cur.no || "9000262027247860");
+        }
+      }
+    } catch (e) {}
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0"); t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2000);
+    }
+
+    document.getElementById("switchAccountBtn").addEventListener("click", () => {
+      sessionStorage.removeItem("ld_h5_state");
+      window.location.href = `login.html?grade=${encodeURIComponent(grade)}`;
+    });
+</script>
+</body>
+</html>

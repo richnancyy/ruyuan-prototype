@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>已付款 · 我的订单</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hide-scrollbar { scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#E9E2D8]">
+<div class="relative w-full h-full max-w-[393px] max-h-[820px] bg-[#F7F8FA] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]">
+<!-- 顶部状态栏 -->
+<div class="h-11 shrink-0 px-5 flex items-end pb-1 justify-between text-[13px] font-semibold text-[#1F2329] bg-white">
+<span class="tracking-wide">9:41</span>
+<div class="flex items-center gap-1.5">
+<iconify-icon class="text-[14px]" icon="solar:signal-bold"></iconify-icon>
+<iconify-icon class="text-[14px]" icon="solar:wi-fi-bold"></iconify-icon>
+<iconify-icon class="text-[17px]" icon="solar:battery-charge-bold"></iconify-icon>
+</div>
+</div>
+<!-- 导航栏 -->
+<header class="h-11 shrink-0 bg-white px-4 flex items-center justify-between">
+<button aria-label="返回" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" onclick="history.back()" type="button">
+<iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</button>
+<h1 class="text-[16px] font-bold text-[#1F2329]">已付款</h1>
+<span class="w-8"></span>
+</header>
+<!-- 筛选条 -->
+<div class="h-10 shrink-0 bg-white border-t border-[#F2F3F5] px-8 flex items-center justify-around text-[13px] text-[#646A73]">
+<button class="inline-flex items-center gap-1" onclick="showToast('全部学科')" type="button">学科 <iconify-icon class="text-[11px] text-[#B8BCC4]" icon="solar:alt-arrow-down-bold"></iconify-icon></button>
+<button class="inline-flex items-center gap-1" onclick="showToast('全部学期')" type="button">学期 <iconify-icon class="text-[11px] text-[#B8BCC4]" icon="solar:alt-arrow-down-bold"></iconify-icon></button>
+</div>
+
+<main class="flex-1 min-h-0 overflow-y-auto px-3.5 pt-3 pb-8 space-y-3 hide-scrollbar">
+<!-- 微信公众号横幅（还原 p7） -->
+<div class="rounded-xl bg-gradient-to-r from-[#C8F5DE] via-[#DCF9EA] to-[#BCEFD5] px-4 py-3 flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="text-[14px] font-bold text-[#0F6E42]">「乐读优课」微信公众号</p>
+<p class="mt-0.5 text-[11px] text-[#1D8C57]">关注公众号 学习消息不漏掉</p>
+</div>
+<button class="shrink-0 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-bold text-[#14945F] shadow-sm active:scale-95 transition" onclick="showToast('已打开关注引导（演示）')" type="button">去关注</button>
+</div>
+
+<!-- 订单卡片（还原 p7） -->
+<section class="rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+<p class="text-[11.5px] text-[#8F959E]">付款时间：<span id="paidTime">2026/12/04 11:10:05</span></p>
+<div class="my-3 h-px bg-[#F2F3F5]"></div>
+<div class="flex items-start gap-1.5">
+<span class="mt-0.5 shrink-0 rounded bg-[#FF3B30] px-1.5 py-0.5 text-[10px] font-bold text-white" id="orderGrade">中班</span>
+<h2 class="text-[15px] font-bold leading-snug text-[#1F2329]">【剑桥启蒙】1V1 能力闯关评估（新生专享）</h2>
+</div>
+<p class="mt-1.5 text-[12px] text-[#8F959E]">共1次课 1课时</p>
+<p class="mt-1 text-[12px] text-[#F59E0B] flex items-center gap-1">
+<span>乐优S</span>
+<span>★★★★★</span>
+</p>
+<p class="mt-1 text-[12px] text-[#8F959E]">授课老师：林晨</p>
+<div class="mt-2.5 rounded-lg bg-[#F7F8FA] px-3 py-2 text-[11.5px] leading-relaxed text-[#646A73]">
+上课时间：11月23日 · 周日 S1 上午 10:00-10:40
+</div>
+<div class="mt-3 flex items-center justify-between pt-2 border-t border-[#F2F3F5]">
+<span class="text-[12px] text-[#646A73]">2026秋季 · <span id="orderStudentName">张念一</span></span>
+<span class="text-[16px] font-bold text-[#FF3B30]">¥<span id="orderAmount">99</span></span>
+</div>
+</section>
+</main>
+
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#1F2329]/90 px-4 py-2 text-center text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+</div>
+<script>
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("grade")) document.getElementById("orderGrade").textContent = q.get("grade");
+    if (q.get("name")) document.getElementById("orderStudentName").textContent = q.get("name");
+    if (q.get("amount")) document.getElementById("orderAmount").textContent = q.get("amount");
+
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    document.getElementById("paidTime").textContent = `${now.getFullYear()}/${pad(now.getMonth()+1)}/${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0"); t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2000);
+    }
+</script>
+</body>
+</html>

@@ -37,57 +37,26 @@
 </div>
 </div>
 <!-- 导航栏 -->
-<header class="shrink-0 bg-[#FDFBF7]">
+<header class="shrink-0 bg-[#FDFBF7] border-b border-[#F0E7DC]">
 <div class="h-12 px-4 flex items-center justify-between">
-<a aria-label="返回报名信息" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" href="form.html" id="backLink">
+<a aria-label="返回领课登记" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" href="form.html" id="backLink">
 <iconify-icon class="text-[20px] text-[#2A211B]" icon="solar:alt-arrow-left-linear"></iconify-icon>
 </a>
-<h1 class="text-[17px] font-extrabold text-[#2A211B]">购课单</h1>
-<button aria-label="联系课程老师" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" onclick="openSheet('serviceSheet')" type="button">
-<iconify-icon class="text-[18px] text-[#2A211B]" icon="solar:headphones-round-bold"></iconify-icon>
-</button>
-</div>
-<div class="px-4 pb-3 flex gap-1.5">
-<div class="h-1 flex-1 rounded-full bg-[#FF4D2E]"></div>
-<div class="h-1 flex-1 rounded-full bg-[#FF4D2E]"></div>
-<div class="h-1 flex-1 rounded-full bg-[#EDE3D6]"></div>
+<h1 class="text-[17px] font-extrabold text-[#2A211B]">课程详情</h1>
+<span class="inline-flex items-center rounded-full border border-[#EADFD2] bg-white px-2.5 py-1 text-[11px] font-bold text-[#2A211B]" id="topStudentPill">
+<span class="max-w-[64px] truncate" id="topStudentName">张念一</span>
+</span>
 </div>
 </header>
 <!-- 主滚动区 -->
 <main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden hide-scrollbar pb-4" id="mainScroll">
-<!-- 学员信息 -->
-<section class="mx-4 mt-2 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
-<div class="flex items-center gap-2">
-<span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
-<iconify-icon class="text-[14px]" icon="solar:user-heart-bold"></iconify-icon>
-</span>
-<h2 class="text-[15px] font-extrabold text-[#2A211B]">学员信息</h2>
-</div>
-<div class="mt-3 flex items-center gap-3">
-<div class="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD75E] to-[#FF8A3D] text-[17px] font-black text-white ring-4 ring-[#FFF6EA]" id="studentInitial">念</div>
-<div class="min-w-0">
-<p class="truncate text-[15px] font-extrabold text-[#2A211B]" id="studentName">张念一</p>
-<p class="mt-0.5 text-[11px] text-[#8C8178]" id="studentMeta">中班 · 中二班</p>
-</div>
-</div>
-<div class="mt-3 space-y-2 rounded-2xl bg-[#FAF6F0] p-3">
-<div class="flex items-start justify-between gap-4 text-[12px]">
-<span class="shrink-0 text-[#A79A8C]">所在幼儿园</span>
-<span class="text-right font-semibold text-[#5B5048]" id="studentSchool">阳光雨露幼儿园 · 朝阳园</span>
-</div>
-<div class="flex items-start justify-between gap-4 text-[12px]">
-<span class="shrink-0 text-[#A79A8C]">家长手机号</span>
-<span class="font-semibold text-[#5B5048]" id="studentPhone">138****6688</span>
-</div>
-</div>
-<a class="mt-2.5 inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#FF6D38]" href="form.html" id="editLink">
-          信息有误？返回修改
-          <iconify-icon class="text-[13px]" icon="solar:alt-arrow-right-linear"></iconify-icon>
-</a>
-</section>
 <!-- 课程信息 -->
-<section class="mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
-<div class="flex items-center justify-end">
+<section class="mx-4 mt-2 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<div class="flex items-center justify-between">
+<div class="flex items-baseline gap-1">
+<span class="text-[14px] font-black text-[#FF2E1F]">¥</span>
+<span class="text-[24px] font-black leading-none text-[#FF2E1F]" id="topCoursePrice">99</span>
+</div>
 <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-[#FF4D2E]">
 <iconify-icon class="text-[12px]" icon="solar:clock-circle-bold"></iconify-icon>
             名额保留 <span class="font-black tabular-nums" id="countdown">15:00</span>
@@ -181,21 +150,17 @@
 </section>
 <p class="mt-4 mb-2 text-center text-[10px] text-[#B8AC9F]">— 没有更多了 —</p>
 </main>
-<!-- 底部操作栏 -->
-<footer class="shrink-0 border-t border-[#F0E7DC] bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
-<div class="flex items-center gap-3">
-<div class="min-w-0 flex-1">
-<div class="flex items-baseline gap-1">
-<span class="text-[11px] text-[#6B6058]">合计</span>
-<span class="text-[13px] font-black text-[#FF2E1F]">¥</span>
-<span class="text-[25px] font-black leading-none text-[#FF2E1F]" id="bottomTotal">99</span>
+<!-- 底部操作栏（复用原有课程详情页样式） -->
+<footer class="shrink-0 border-t border-[#F0E7DC] bg-white px-4 pt-2 pb-[calc(12px+env(safe-area-inset-bottom))]">
+<div class="flex items-center justify-between pb-2 mb-2 border-b border-[#F5EEE4] text-[12px]">
+<span class="inline-flex items-center gap-1.5 text-[#5B5048]">
+<iconify-icon class="text-[14px] text-[#8C8178]" icon="solar:user-rounded-linear"></iconify-icon>
+<span>当前学员：<strong class="text-[#2A211B]" id="footerStudentName">张念一</strong></span>
+</span>
 </div>
-<p class="mt-0.5 truncate text-[10px] text-[#A79A8C]">支持开课前随时退款</p>
-</div>
-<button class="h-12 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] px-7 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.3)] transition active:scale-[0.98]" id="payOpenBtn" onclick="openSheet('paySheet')" type="button">
-          确认支付
+<button class="h-12 w-full rounded-full bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] px-7 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.3)] transition active:scale-[0.98]" id="payOpenBtn" onclick="openSheet('paySheet')" type="button">
+          立即报名
         </button>
-</div>
 </footer>
 <!-- 支付弹层 -->
 <div class="hidden absolute inset-0 z-50" id="paySheet">
@@ -331,6 +296,54 @@
 <button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('serviceSheet')" type="button">继续支付</button>
 </div>
 </div>
+<!-- 底部「切换学员」抽屉（还原原有 H5 抽屉 + 入园新增孩子承接） -->
+<div class="hidden absolute inset-0 z-50" id="switchDrawer">
+<div class="absolute inset-0 bg-black/40" data-close="switchDrawer"></div>
+<div class="absolute inset-x-0 bottom-0 max-h-[82%] flex flex-col rounded-t-[24px] bg-white pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="px-5 flex items-center justify-between pb-3">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">切换学员</h3>
+<button aria-label="收起" class="flex h-7 w-7 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('switchDrawer')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:alt-arrow-down-linear"></iconify-icon>
+</button>
+</div>
+<div class="mx-4 mb-3 flex items-start gap-2 rounded-xl bg-[#FFF3F0] px-3 py-2 text-[11.5px] leading-snug text-[#FF4D2E]">
+<iconify-icon class="mt-0.5 shrink-0 text-[15px]" icon="solar:volume-loud-bold"></iconify-icon>
+<span>当前班级为 <strong id="drawerGrade">中班</strong> ，请选择要报名当前班级的学员，系统将切换至该学员账号。</span>
+</div>
+<div class="flex-1 min-h-0 overflow-y-auto px-4 space-y-2.5 hide-scrollbar" id="switchDrawerList"></div>
+<div class="px-4 pt-3 mt-2 border-t border-[#F2E9DE]">
+<button class="h-11 w-full rounded-full bg-[#FF4D2E] text-[14.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(255,77,46,0.28)]" onclick="confirmSwitchStudent()" type="button">确定</button>
+</div>
+</div>
+</div>
+<!-- 右上角「我的账户 / 全部学员」抽屉（还原 /switch 逻辑） -->
+<div class="hidden absolute inset-0 z-50" id="accountDrawer">
+<div class="absolute inset-0 bg-black/40" data-close="accountDrawer"></div>
+<div class="absolute inset-x-0 bottom-0 max-h-[86%] flex flex-col rounded-t-[24px] bg-[#F6F1E9] pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="px-5 flex items-center justify-between pb-3">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">我的账户 · 全部学员</h3>
+<button aria-label="关闭" class="flex h-7 w-7 items-center justify-center rounded-full bg-white" onclick="closeSheet('accountDrawer')" type="button">
+<iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
+</button>
+</div>
+<div class="flex-1 min-h-0 overflow-y-auto px-4 space-y-3 hide-scrollbar">
+<div class="rounded-2xl bg-gradient-to-r from-[#FF8A3D] to-[#FF5A36] p-4 text-white shadow-sm">
+<div class="flex items-center justify-between">
+<span class="text-[15px] font-black" id="accCurName">张念一</span>
+<span class="rounded-full bg-white/25 px-2 py-0.5 text-[10px] font-bold">当前学员</span>
+</div>
+<p class="mt-1 text-[11px] text-white/90" id="accCurMeta">北京市 · 中班 · 阳光雨露幼儿园</p>
+</div>
+<div class="flex items-center justify-between px-1">
+<span class="text-[12.5px] font-bold text-[#5B5048]">其他学员</span>
+<button class="text-[11.5px] font-semibold text-[#FF4D2E]" id="manageToggleBtn" onclick="toggleManageMode()" type="button">管理学员</button>
+</div>
+<div class="space-y-2" id="accOtherList"></div>
+<button class="w-full rounded-2xl border border-dashed border-[#FFB59E] bg-white py-3 text-[13px] font-bold text-[#FF4D2E]" id="accAddBtn" onclick="goAddNewChild()" type="button">+ 添加新学员（去填写宝贝信息）</button>
+<p class="text-center text-[10.5px] text-[#A79A8C]">温馨提示：最多可关联 5 名学员</p>
+</div>
+</div>
+</div>
 <!-- 轻提示 -->
 <div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#2A211B]/92 px-4 py-2 text-center text-[11.5px] font-medium leading-snug text-white opacity-0 transition-opacity duration-200" id="toast"></div>
 </div>
@@ -344,23 +357,99 @@
       phone: query.get("phone") || "13800006688"
     };
 
-    const studentName = document.getElementById("studentName");
-    const studentMeta = document.getElementById("studentMeta");
-    const studentSchool = document.getElementById("studentSchool");
-    const studentPhone = document.getElementById("studentPhone");
-    const studentInitial = document.getElementById("studentInitial");
-
-    studentName.textContent = student.name;
-    studentMeta.textContent = student.grade + " · " + student.cls;
-    studentSchool.textContent = student.school;
-    studentPhone.textContent = student.phone.replace(/^(\d{3})\d{4}(\d{4})$/, "$1****$2");
-    studentInitial.textContent = student.name.slice(0, 1);
+    const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    setText("topStudentName", student.name);
+    setText("footerStudentName", student.name);
 
     const backLink = document.getElementById("backLink");
-    const editLink = document.getElementById("editLink");
     const carryQuery = window.location.search || "";
-    backLink.href = "form.html" + carryQuery;
-    editLink.href = "form.html" + carryQuery;
+    if (backLink) backLink.href = "form.html" + carryQuery;
+
+    const accountStudents = [
+      { id: "cur", name: student.name, city: "北京市", grade: student.grade, cls: student.cls, enrolled: false, mismatch: false, hasClass: true },
+      { id: "s1", name: "张大宝", city: "北京市", grade: "中班", cls: "中一班", enrolled: true, mismatch: false, hasClass: true },
+      { id: "s2", name: "乐乐", city: "武汉市", grade: "大班", cls: "", enrolled: false, mismatch: true, hasClass: false }
+    ];
+    let selectedSwitchId = "cur";
+    let manageMode = false;
+
+    function openSwitchDrawer() {
+      setText("drawerGrade", student.grade);
+      selectedSwitchId = "cur";
+      renderSwitchDrawerList();
+      openSheet("switchDrawer");
+    }
+
+    function renderSwitchDrawerList() {
+      const wrap = document.getElementById("switchDrawerList");
+      wrap.innerHTML = accountStudents.map((st) => `
+        <button type="button" onclick="selectSwitchStudent('${st.id}')" class="w-full flex items-start gap-3 rounded-2xl border p-3 text-left transition ${st.id === selectedSwitchId ? "border-[#FF4D2E] bg-[#FFF8F5]" : "border-[#EFE6DA] bg-white"}">
+          <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${st.id === selectedSwitchId ? "border-[#FF4D2E] bg-[#FF4D2E]" : "border-[#CBBFB2] bg-white"}">
+            ${st.id === selectedSwitchId ? '<span class="h-1.5 w-1.5 rounded-full bg-white"></span>' : ""}
+          </span>
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE7D6] text-[13px] font-black text-[#FF4D2E]">${st.name.slice(0, 1)}</span>
+          <span class="min-w-0 flex-1">
+            <strong class="block truncate text-[13.5px] text-[#2A211B]">${st.name}</strong>
+            <span class="mt-0.5 block text-[11px] text-[#8C8178]">${st.city} | ${st.grade}</span>
+            ${st.mismatch ? '<span class="mt-1 block text-[10.5px] text-[#FF4D2E]">学员分校与当前班级不符，请确认报名</span>' : ""}
+          </span>
+        </button>
+      `).join("");
+    }
+
+    function selectSwitchStudent(id) {
+      selectedSwitchId = id;
+      renderSwitchDrawerList();
+    }
+
+    function confirmSwitchStudent() {
+      const target = accountStudents.find((s) => s.id === selectedSwitchId);
+      if (!target) return;
+      if (!target.hasClass || target.mismatch) {
+        closeSheet("switchDrawer");
+        window.location.href = `form.html?scene=logged_multi&name=${encodeURIComponent(target.name)}&grade=${encodeURIComponent(student.grade)}`;
+        return;
+      }
+      student.name = target.name;
+      student.grade = target.grade;
+      student.cls = target.cls;
+      setText("topStudentName", student.name);
+      setText("footerStudentName", student.name);
+      closeSheet("switchDrawer");
+      showToast("已切换当前学员为：" + student.name);
+    }
+
+    function goAddNewChild() {
+      window.location.href = `form.html?scene=logged_multi&grade=${encodeURIComponent(student.grade)}`;
+    }
+
+    function openAccountDrawer() {
+      window.location.href = `myself.html?from=payment&grade=${encodeURIComponent(student.grade)}`;
+    }
+
+    function toggleManageMode() {
+      manageMode = !manageMode;
+      renderAccountDrawer();
+    }
+
+    function renderAccountDrawer() {
+      setText("accCurName", student.name);
+      setText("accCurMeta", `北京市 · ${student.grade} · ${student.school}`);
+      setText("manageToggleBtn", manageMode ? "完成" : "管理学员");
+      document.getElementById("accAddBtn").classList.toggle("hidden", manageMode);
+      const others = accountStudents.filter((s) => s.id !== "cur");
+      document.getElementById("accOtherList").innerHTML = others.map((st) => `
+        <div class="flex items-center justify-between rounded-2xl bg-white p-3.5 shadow-sm">
+          <div>
+            <p class="text-[13.5px] font-bold text-[#2A211B]">${st.name}</p>
+            <p class="mt-0.5 text-[11px] text-[#8C8178]">${st.city} | ${st.grade}</p>
+          </div>
+          ${manageMode
+            ? `<button type="button" onclick="showToast('演示环境：已解绑 ${st.name}')" class="rounded-full border border-[#FFD1C7] px-3 py-1 text-[11px] font-bold text-[#FF4D2E]">解绑学员</button>`
+            : `<button type="button" onclick="selectSwitchStudent('${st.id}'); confirmSwitchStudent();" class="rounded-full px-3 py-1 text-[11px] font-bold bg-[#FFF0E6] text-[#FF4D2E]">点击切换</button>`}
+        </div>
+      `).join("");
+    }
 
     const BASE_PRICE = 199;
     const NEW_DISCOUNT = 100;
@@ -369,15 +458,15 @@
     let orderNo = "LD" + Date.now().toString().slice(-10);
 
     const finalPrice = document.getElementById("finalPrice");
-    const bottomTotal = document.getElementById("bottomTotal");
+    const topCoursePrice = document.getElementById("topCoursePrice");
     const payAmount = document.getElementById("payAmount");
     const payBtnText = document.getElementById("payBtnText");
 
     function renderPrice() {
-      finalPrice.textContent = total;
-      bottomTotal.textContent = total;
-      payAmount.textContent = total;
-      payBtnText.textContent = "立即支付 ¥" + total;
+      if (finalPrice) finalPrice.textContent = total;
+      if (topCoursePrice) topCoursePrice.textContent = total;
+      if (payAmount) payAmount.textContent = total;
+      if (payBtnText) payBtnText.textContent = "立即支付 ¥" + total;
     }
 
     let toastTimer = null;

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="w-full h-full overflow-hidden" lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>我的账户 · 全部学员</title>
+<script src="https://modao.cc/agent-py/static/source/js/tailwindcss.js"></script>
+<script src="https://modao.cc/agent-py/static/source/js/iconify-icon.min.js"></script>
+<style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .hide-scrollbar { scrollbar-width: none; }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center bg-[#E9E2D8]">
+<div class="relative w-full h-full max-w-[393px] max-h-[820px] bg-[#F7F8FA] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]">
+<!-- 顶部状态栏 -->
+<div class="h-11 shrink-0 px-5 flex items-end pb-1 justify-between text-[13px] font-semibold text-[#1F2329] bg-white">
+<span class="tracking-wide">9:41</span>
+<div class="flex items-center gap-1.5">
+<iconify-icon class="text-[14px]" icon="solar:signal-bold"></iconify-icon>
+<iconify-icon class="text-[14px]" icon="solar:wi-fi-bold"></iconify-icon>
+<iconify-icon class="text-[17px]" icon="solar:battery-charge-bold"></iconify-icon>
+</div>
+</div>
+<!-- 导航栏 -->
+<header class="h-11 shrink-0 bg-white px-4 flex items-center justify-between border-b border-[#F2F3F5]">
+<a aria-label="返回我的" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" href="myself.html" id="backLink">
+<iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</a>
+<h1 class="text-[16px] font-bold text-[#1F2329]">我的账户</h1>
+<span class="w-8"></span>
+</header>
+
+<main class="flex-1 min-h-0 overflow-y-auto px-4 pt-4 pb-8 hide-scrollbar" id="mainScroll">
+<h2 class="text-[22px] font-bold text-[#1F2329]">全部学员</h2>
+
+<!-- 当前学员橙红渐变卡片 -->
+<div class="mt-3 rounded-2xl bg-gradient-to-br from-[#FF8C52] via-[#FF663B] to-[#FF492E] p-4 text-white shadow-[0_10px_24px_rgba(255,77,46,0.22)]">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-[18px] font-black text-[#FF5733]" id="curAvatar">张</div>
+<div>
+<p class="text-[17px] font-bold" id="curName">张大宝</p>
+<p class="text-[12px] text-white/85" id="curGrade">中班</p>
+</div>
+</div>
+<span class="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#FF5733]">当前学员</span>
+</div>
+<div class="mt-4 flex items-center gap-2 text-[14px] font-medium tracking-wide">
+<span id="curNo">No.9000 2620 2724 7860</span>
+<button class="rounded-full border border-white/60 px-2.5 py-0.5 text-[11px]" id="copyNoBtn" type="button">复制</button>
+</div>
+<p class="mt-2.5 flex items-center gap-1 text-[12px] text-white/90">
+<iconify-icon class="text-[14px]" icon="solar:map-point-bold"></iconify-icon>
+<span id="curCity">北京市</span>
+</p>
+</div>
+
+<!-- 其他学员 -->
+<div class="mt-5 flex items-center justify-between">
+<h3 class="text-[15px] font-bold text-[#646A73]">其他学员</h3>
+<button class="inline-flex items-center gap-1 text-[13px] font-semibold text-[#646A73]" id="manageBtn" type="button">
+<iconify-icon class="text-[15px]" icon="solar:user-rounded-linear"></iconify-icon>
+<span id="manageText">管理学员</span>
+</button>
+</div>
+
+<div class="mt-3 space-y-2.5" id="otherList"></div>
+
+<button class="mt-3 flex w-full items-center gap-3 rounded-2xl bg-white px-4 py-4 shadow-[0_4px_14px_rgba(15,23,42,0.03)] active:scale-[0.99] transition" id="addStuCard" type="button">
+<span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#FFF0EE] text-[20px] font-bold text-[#FF4D2E]">+</span>
+<span class="text-[15px] font-semibold text-[#1F2329]">添加学员</span>
+</button>
+
+<p class="mt-5 text-center text-[12px] text-[#8F959E]" id="limitTip">温馨提示：最多可关联5名学员</p>
+</main>
+
+<!-- 添加学员操作表 -->
+<div class="hidden absolute inset-0 z-50" id="addActionSheet">
+<div class="absolute inset-0 bg-black/45" onclick="closeSheet('addActionSheet')"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[20px] bg-white overflow-hidden pb-[env(safe-area-inset-bottom)]">
+<button class="w-full py-4 text-[15px] font-medium text-[#1F2329] border-b border-[#F2F3F5] active:bg-[#F7F8FA]" onclick="openAddExisting()" type="button">添加已有学员</button>
+<button class="w-full py-4 text-[15px] font-medium text-[#1F2329] border-b-[6px] border-[#F7F8FA] active:bg-[#F7F8FA]" onclick="openCreateNew()" type="button">添加新学员</button>
+<button class="w-full py-4 text-[15px] font-medium text-[#8F959E] active:bg-[#F7F8FA]" onclick="closeSheet('addActionSheet')" type="button">取消</button>
+</div>
+</div>
+
+<!-- 添加新学员子视图（选择城市和年级，还原原有链路） -->
+<div class="hidden absolute inset-0 z-50 bg-white flex flex-col" id="createView">
+<div class="h-11 shrink-0"></div>
+<div class="h-11 px-4 flex items-center justify-between">
+<button aria-label="返回" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" onclick="closeSheet('createView')" type="button">
+<iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</button>
+</div>
+<div class="flex-1 min-h-0 overflow-y-auto px-6 pt-2 pb-6 hide-scrollbar">
+<h2 class="text-[22px] font-bold text-[#1F2329]">选择城市和年级</h2>
+<div class="mt-6 flex items-center justify-between border-b border-[#F2F3F5] pb-3.5">
+<span class="text-[13px] text-[#646A73]">就读城市(仅可设置一次)</span>
+<span class="text-[13px] font-semibold text-[#FF3B30]">北京市 ›</span>
+</div>
+<p class="mt-5 text-[13px] text-[#646A73]">请选择孩子当前校内在读年级</p>
+<div class="mt-4">
+<p class="text-[12px] text-[#8F959E] mb-2.5">启蒙</p>
+<div class="grid grid-cols-3 gap-2.5">
+<button class="g-chip h-10 rounded-full border border-[#E5E6EB] text-[13px] text-[#1F2329]" data-g="小班" type="button">小班</button>
+<button class="g-chip h-10 rounded-full border border-[#E5E6EB] text-[13px] text-[#1F2329]" data-g="中班" type="button">中班</button>
+<button class="g-chip h-10 rounded-full border border-[#E5E6EB] text-[13px] text-[#1F2329]" data-g="大班" type="button">大班</button>
+</div>
+</div>
+<div class="mt-5">
+<p class="text-[12px] text-[#8F959E] mb-2.5">小学</p>
+<div class="grid grid-cols-3 gap-2.5">
+<button class="g-chip h-10 rounded-full bg-[#F7F8FA] text-[13px] text-[#646A73]" data-g="一年级" type="button">一年级</button>
+<button class="g-chip h-10 rounded-full bg-[#F7F8FA] text-[13px] text-[#646A73]" data-g="二年级" type="button">二年级</button>
+<button class="g-chip h-10 rounded-full bg-[#F7F8FA] text-[13px] text-[#646A73]" data-g="三年级" type="button">三年级</button>
+</div>
+</div>
+</div>
+<div class="p-5 pt-2">
+<button class="h-12 w-full rounded-full bg-[#D8DCE3] text-[15px] font-bold text-white transition" disabled="" id="createSubmitBtn" type="button">提交</button>
+</div>
+</div>
+
+<!-- 添加已有学员子视图 -->
+<div class="hidden absolute inset-0 z-50 bg-white flex flex-col" id="existingView">
+<div class="h-11 shrink-0"></div>
+<div class="h-11 px-4 flex items-center justify-between border-b border-[#F2F3F5]">
+<button aria-label="返回" class="w-8 h-8 flex items-center justify-center text-[#1F2329]" onclick="closeSheet('existingView')" type="button">
+<iconify-icon class="text-[20px]" icon="solar:alt-arrow-left-linear"></iconify-icon>
+</button>
+<span class="text-[15px] font-bold text-[#1F2329]">添加已有学员</span>
+<span class="w-8"></span>
+</div>
+<div class="p-6 space-y-4">
+<input class="w-full h-12 rounded-xl bg-[#F7F8FA] px-4 text-[14px] focus:outline-none" id="existAccountInput" placeholder="请输入手机号/学员编号/邮箱" type="text"/>
+<input class="w-full h-12 rounded-xl bg-[#F7F8FA] px-4 text-[14px] focus:outline-none" id="existPwdInput" placeholder="请输入密码" type="password"/>
+<button class="h-12 w-full rounded-full bg-[#FF4D2E] text-[15px] font-bold text-white" id="existConfirmBtn" type="button">确定</button>
+</div>
+</div>
+
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#1F2329]/90 px-4 py-2 text-center text-[11.5px] font-medium text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+</div>
+<script>
+    const q = new URLSearchParams(window.location.search);
+    const from = q.get("from") || "form";
+    const linkGrade = q.get("grade") || "中班";
+    document.getElementById("backLink").href = `myself.html?from=${encodeURIComponent(from)}&grade=${encodeURIComponent(linkGrade)}`;
+
+    let state = null;
+    try { state = JSON.parse(sessionStorage.getItem("ld_h5_state") || "null"); } catch (e) {}
+    if (!state || !state.students || !state.students.length) {
+      state = {
+        loggedIn: true,
+        phone: "13800006688",
+        currentId: "s1",
+        students: [
+          { id: "s1", name: "张大宝", enrolled: true, cls: "中一班", city: "北京市", grade: linkGrade, no: "9000 2620 2724 7860" },
+          { id: "s2", name: "乐乐", enrolled: false, cls: "", city: "北京市", grade: "小班", no: "9000 2620 2724 8812" }
+        ]
+      };
+    }
+    let manageMode = false;
+    let pickedGrade = "";
+
+    function saveState() {
+      sessionStorage.setItem("ld_h5_state", JSON.stringify(state));
+    }
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0"); t.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2000);
+    }
+    function openSheet(id) { document.getElementById(id)?.classList.remove("hidden"); }
+    function closeSheet(id) { document.getElementById(id)?.classList.add("hidden"); }
+
+    function render() {
+      const cur = state.students.find(s => s.id === state.currentId) || state.students[0];
+      state.currentId = cur.id;
+      document.getElementById("curAvatar").textContent = cur.name.slice(0, 1);
+      document.getElementById("curName").textContent = cur.name;
+      document.getElementById("curGrade").textContent = cur.grade || linkGrade;
+      document.getElementById("curNo").textContent = "No." + (cur.no || "9000 2620 2724 7860");
+      document.getElementById("curCity").textContent = cur.city || "北京市";
+      document.getElementById("manageText").textContent = manageMode ? "完成" : "管理学员";
+      document.getElementById("addStuCard").classList.toggle("hidden", manageMode);
+      document.getElementById("limitTip").classList.toggle("hidden", manageMode);
+
+      const others = state.students.filter(s => s.id !== cur.id);
+      document.getElementById("otherList").innerHTML = others.length ? others.map(st => `
+        <div class="flex items-center justify-between rounded-2xl bg-white p-4 shadow-[0_4px_14px_rgba(15,23,42,0.03)]">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF0E6] text-[15px] font-bold text-[#FF5733]">${st.name.slice(0, 1)}</span>
+            <div class="min-w-0">
+              <p class="truncate text-[15px] font-bold text-[#1F2329]">${st.name}</p>
+              <p class="mt-0.5 text-[12px] text-[#8F959E]">${st.city || "北京市"} | ${st.grade || linkGrade}</p>
+            </div>
+          </div>
+          ${manageMode
+            ? `<button type="button" onclick="unbindStudent('${st.id}')" class="shrink-0 rounded-full border border-[#FFD1C7] px-3.5 py-1.5 text-[12px] font-semibold text-[#FF4D2E]">解绑学员</button>`
+            : `<button type="button" onclick="switchTo('${st.id}')" class="shrink-0 rounded-full border border-[#E5E6EB] px-3.5 py-1.5 text-[12px] font-semibold text-[#1F2329]">点击切换</button>`}
+        </div>
+      `).join("") : '<p class="py-4 text-center text-[12px] text-[#8F959E]">暂无其他学员，可点击下方「添加学员」</p>';
+    }
+
+    function returnToSource() {
+      saveState();
+      const cur = state.students.find(s => s.id === state.currentId);
+      if (from === "payment") {
+        window.location.href = `payment.html?name=${encodeURIComponent(cur.name)}&grade=${encodeURIComponent(linkGrade)}&cls=${encodeURIComponent(cur.cls || "中一班")}&phone=${encodeURIComponent(state.phone)}`;
+      } else {
+        window.location.href = `form.html?scene=sync&grade=${encodeURIComponent(linkGrade)}`;
+      }
+    }
+
+    function switchTo(id) {
+      state.currentId = id;
+      returnToSource();
+    }
+
+    function unbindStudent(id) {
+      const target = state.students.find(s => s.id === id);
+      if (target?.enrolled) { showToast("已报名本课程的学员不可解绑"); return; }
+      state.students = state.students.filter(s => s.id !== id);
+      saveState();
+      render();
+      showToast("已解绑学员");
+    }
+
+    document.getElementById("manageBtn").addEventListener("click", () => { manageMode = !manageMode; render(); });
+    document.getElementById("copyNoBtn").addEventListener("click", () => showToast("已复制学员编号"));
+    document.getElementById("addStuCard").addEventListener("click", () => {
+      if (state.students.length >= 5) {
+        showToast("最多可关联 5 名学员，请先解绑不需要的学员");
+        return;
+      }
+      openSheet("addActionSheet");
+    });
+
+    function openCreateNew() {
+      closeSheet("addActionSheet");
+      pickedGrade = "";
+      document.querySelectorAll(".g-chip").forEach(b => b.className = "g-chip h-10 rounded-full border border-[#E5E6EB] text-[13px] text-[#1F2329]");
+      document.getElementById("createSubmitBtn").disabled = true;
+      document.getElementById("createSubmitBtn").className = "h-12 w-full rounded-full bg-[#D8DCE3] text-[15px] font-bold text-white transition";
+      openSheet("createView");
+    }
+    function openAddExisting() {
+      closeSheet("addActionSheet");
+      openSheet("existingView");
+    }
+
+    document.querySelectorAll(".g-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        pickedGrade = btn.getAttribute("data-g");
+        document.querySelectorAll(".g-chip").forEach(b => {
+          const on = b === btn;
+          b.className = `g-chip h-10 rounded-full text-[13px] transition ${on ? "border-2 border-[#FF3B30] bg-[#FFF5F4] font-bold text-[#FF3B30]" : "border border-[#E5E6EB] bg-white text-[#1F2329]"}`;
+        });
+        const sb = document.getElementById("createSubmitBtn");
+        sb.disabled = false;
+        sb.className = "h-12 w-full rounded-full bg-[#FF3B30] text-[15px] font-bold text-white";
+      });
+    });
+
+    document.getElementById("createSubmitBtn").addEventListener("click", () => {
+      if (!pickedGrade) return;
+      const newId = "s_" + Date.now();
+      const rand6 = String(Math.floor(100000 + Math.random() * 900000));
+      const randNo = "9000 2620 27" + String(Math.floor(100000 + Math.random() * 899999));
+      state.students.push({ id: newId, name: "学员" + rand6, enrolled: false, cls: "", city: "北京市", grade: pickedGrade, no: randNo });
+      state.currentId = newId;
+      returnToSource();
+    });
+
+    document.getElementById("existConfirmBtn").addEventListener("click", () => {
+      const acc = document.getElementById("existAccountInput").value.trim();
+      if (!acc) { showToast("请输入手机号/学员编号/邮箱"); return; }
+      const newId = "s_" + Date.now();
+      state.students.push({ id: newId, name: "已有学员_" + acc.slice(-4), enrolled: false, cls: "", city: "北京市", grade: linkGrade, no: "9000 2620 2724 9901" });
+      state.currentId = newId;
+      returnToSource();
+    });
+
+    render();
+</script>
+</body>
+</html>

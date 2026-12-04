@@ -24,11 +24,11 @@
 <body class="w-full h-full m-0 overflow-hidden flex flex-col items-center justify-center bg-[#E9E2D8] gap-2.5">
 <!-- 原型演示场景切换条（手机框外） -->
 <div class="shrink-0 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl bg-white/90 px-3 py-2 shadow-sm text-[11px]" id="demoBar">
-  <span class="font-bold text-[#6B6058] mr-1">手机号校验场景：</span>
-  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FAF6F0] text-[#6B6058]" data-scene="new" type="button">新手机号</button>
-  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FF4D2E] text-white" data-scene="existing" type="button">已有2个学员</button>
-  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FAF6F0] text-[#6B6058]" data-scene="full" type="button">已满5个学员</button>
-  <button class="rounded-full border border-[#FFD1C7] bg-[#FFF5F2] px-2.5 py-1 font-semibold text-[#FF4D2E]" id="quickFillBtn" type="button">一键填表</button>
+  <span class="font-bold text-[#6B6058] mr-1">演示状态：</span>
+  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FF4D2E] text-white" data-scene="unlogged" type="button">未登录用户</button>
+  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FAF6F0] text-[#6B6058]" data-scene="logged_enrolled" type="button">已登录·当前已报名</button>
+  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FAF6F0] text-[#6B6058]" data-scene="logged_unenrolled" type="button">已登录·当前未报名</button>
+  <button class="demo-scene rounded-full px-2.5 py-1 font-semibold bg-[#FAF6F0] text-[#6B6058]" data-scene="logged_full" type="button">已登录·已满5人</button>
 </div>
 <div class="relative w-full h-full max-w-[393px] max-h-[820px] bg-[#F6F1E9] overflow-hidden flex flex-col shadow-[0_20px_60px_rgba(80,50,30,0.18)]" id="phoneFrame">
 <!-- 顶部状态栏 -->
@@ -41,36 +41,66 @@
 </div>
 </div>
 <!-- 导航栏 -->
-<header class="shrink-0 bg-[#FDFBF7]">
+<header class="shrink-0 bg-[#FDFBF7] border-b border-[#F0E7DC]">
 <div class="h-12 px-4 flex items-center justify-between">
-<button aria-label="返回" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" onclick="showToast('已经是第一步啦，请继续填写报名信息')" type="button">
+<button aria-label="返回" class="w-9 h-9 rounded-full bg-[#F5EEE4] flex items-center justify-center active:scale-95 transition" onclick="showToast('当前为领课登记页')" type="button">
 <iconify-icon class="text-[20px] text-[#2A211B]" icon="solar:alt-arrow-left-linear"></iconify-icon>
 </button>
 <h1 class="text-[17px] font-extrabold text-[#2A211B]">领课登记</h1>
-<span class="w-12 text-right text-[11px] font-bold text-[#FF4D2E]">1 / 3</span>
-</div>
-<div class="px-4 pb-3 flex gap-1.5">
-<div class="h-1 flex-1 rounded-full bg-[#FF4D2E]"></div>
-<div class="h-1 flex-1 rounded-full bg-[#EDE3D6]"></div>
-<div class="h-1 flex-1 rounded-full bg-[#EDE3D6]"></div>
+<span class="w-9"></span>
 </div>
 </header>
 <!-- 主滚动区 -->
 <main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden hide-scrollbar pb-5" id="mainScroll">
-<!-- 宝贝信息 -->
-<section class="mx-4 mt-2 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
+<!-- 1A. 未登录态：顶部柔和登录入口卡片（仅一个去登录按钮，融入报课场景） -->
+<section class="mx-4 mt-2 rounded-[22px] bg-gradient-to-r from-[#FFF5EB] via-[#FFF9F2] to-white border border-[#FFE4CC] p-4 shadow-[0_8px_24px_rgba(180,100,40,0.06)]" id="loginCard">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF8B47] to-[#FF4D2E] text-white shadow-[0_4px_12px_rgba(255,77,46,0.22)]">
+<iconify-icon class="text-[20px]" icon="solar:user-heart-bold"></iconify-icon>
+</div>
+<div class="min-w-0">
+<h3 class="text-[14.5px] font-extrabold text-[#2A211B]">登录乐读账号，开启领课</h3>
+<p class="mt-0.5 truncate text-[11px] text-[#8C8178]">用于同步宝贝课表与班级通知</p>
+</div>
+</div>
+<button class="shrink-0 rounded-full bg-gradient-to-r from-[#FF6D38] to-[#FF4D2E] px-4 py-2 text-[12.5px] font-extrabold text-white shadow-[0_6px_14px_rgba(255,77,46,0.25)] active:scale-95 transition" onclick="goLoginPage()" type="button">去登录</button>
+</div>
+</section>
+
+<!-- 1B. 已登录态：顶部当前学员信息 + 切换学员入口 -->
+<section class="hidden mx-4 mt-2 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]" id="loggedHeaderCard">
+<p class="text-[11px] font-semibold text-[#8C8178] mb-2">当前学员</p>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FFD75E] to-[#FF8A3D] text-[15px] font-black text-white" id="curStuAvatar">张</div>
+<div class="flex items-center gap-1.5 min-w-0">
+<strong class="truncate text-[15px] font-extrabold text-[#2A211B]" id="curStuName">张大宝</strong>
+<span class="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold" id="curStuStatusTag">已报名</span>
+</div>
+</div>
+<button class="shrink-0 inline-flex items-center gap-1 rounded-full border border-[#FFD1C7] bg-[#FFF5F2] px-3 py-1.5 text-[12px] font-bold text-[#FF4D2E] active:scale-95 transition" id="openSwitchBtn" type="button">
+<span>切换学员</span>
+<iconify-icon class="text-[13px]" icon="solar:transfer-horizontal-bold"></iconify-icon>
+</button>
+</div>
+</section>
+
+<!-- 2. 下方：宝贝信息填写表单 -->
+<section class="relative mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]" id="formCard">
+<div class="flex items-center justify-between">
 <div class="flex items-center gap-2">
 <span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
 <iconify-icon class="text-[14px]" icon="solar:user-heart-bold"></iconify-icon>
 </span>
 <h3 class="text-[15px] font-extrabold text-[#2A211B]">宝贝信息</h3>
 </div>
+<span class="hidden text-[11px] font-semibold text-[#FF6D38]" id="formActionTip">提交后将更新当前学员信息</span>
+</div>
 <!-- 只读幼儿园 -->
 <div class="mt-4">
-<div class="flex items-center justify-between">
 <label class="text-[12.5px] font-semibold text-[#5B5048]">所在幼儿园</label>
-</div>
-<button class="mt-1.5 flex w-full items-center gap-2.5 rounded-2xl border border-[#F0E7DA] bg-[#F8F3EA] px-3.5 py-3 text-left" onclick="showToast('幼儿园信息由报名链接带入，不可修改')" type="button">
+<button class="mt-1.5 flex w-full items-center gap-2.5 rounded-2xl border border-[#F0E7DA] bg-[#F8F3EA] px-3.5 py-3 text-left" onclick="if(!state.loggedIn){showToast('请先登录');return;}showToast('幼儿园信息由报名链接带入，不可修改')" type="button">
 <span class="w-8 h-8 shrink-0 rounded-xl bg-white flex items-center justify-center text-[#B08B70]">
 <iconify-icon class="text-[17px]" icon="solar:buildings-2-bold"></iconify-icon>
 </span>
@@ -102,10 +132,6 @@
 </select>
 <iconify-icon class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[15px] text-[#B8AC9F]" icon="solar:lock-keyhole-minimalistic-linear"></iconify-icon>
 </div>
-<p class="mt-1.5 hidden items-center gap-1 text-[11px] text-[#E8401F]" id="err-grade">
-<iconify-icon class="text-[13px]" icon="solar:danger-circle-bold"></iconify-icon>
-<span>请选择年级</span>
-</p>
 </div>
 <div>
 <label class="text-[12.5px] font-semibold text-[#5B5048]" for="classSelect">行政班级 <span class="text-[#FF4D2E]">*</span></label>
@@ -122,160 +148,135 @@
 </div>
 </div>
 </section>
-<!-- 手机验证 -->
-<section class="mx-4 mt-3 rounded-[22px] bg-white p-4 shadow-[0_10px_30px_rgba(140,90,40,0.06)]">
-<div class="flex items-center gap-2">
-<span class="w-6 h-6 rounded-lg bg-[#FFF0E6] text-[#FF4D2E] flex items-center justify-center">
-<iconify-icon class="text-[14px]" icon="solar:smartphone-2-bold"></iconify-icon>
-</span>
-<h3 class="text-[15px] font-extrabold text-[#2A211B]">手机验证</h3>
-</div>
-<div class="mt-4">
-<label class="text-[12.5px] font-semibold text-[#5B5048]" for="phone">家长手机号 <span class="text-[#FF4D2E]">*</span></label>
-<div class="relative mt-1.5">
-<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-[#A79A8C]">+86</span>
-<input class="w-full h-12 rounded-2xl border border-transparent bg-[#FAF6F0] pl-12 pr-3.5 text-[14px] tracking-wide text-[#2A211B] placeholder:tracking-normal placeholder:text-[#B8AC9F] focus:outline-none focus:border-[#FFB59E] focus:bg-white transition" id="phone" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" type="tel"/>
-</div>
-<p class="mt-1.5 hidden items-center gap-1 text-[11px] text-[#E8401F]" id="err-phone">
-<iconify-icon class="text-[13px]" icon="solar:danger-circle-bold"></iconify-icon>
-<span>请输入正确的 11 位手机号</span>
-</p>
-</div>
-<div class="mt-4">
-<label class="text-[12.5px] font-semibold text-[#5B5048]" for="code">短信验证码 <span class="text-[#FF4D2E]">*</span></label>
-<div class="relative mt-1.5">
-<input class="w-full h-12 rounded-2xl border border-transparent bg-[#FAF6F0] pl-3.5 pr-[118px] text-[14px] tracking-[0.15em] text-[#2A211B] placeholder:tracking-normal placeholder:text-[#B8AC9F] focus:outline-none focus:border-[#FFB59E] focus:bg-white transition" id="code" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码" type="tel"/>
-<button class="absolute right-1.5 top-1.5 h-9 rounded-xl bg-[#FFF0E6] px-3 text-[12px] font-bold text-[#FF4D2E] active:scale-95 transition disabled:text-[#B8AC9F] disabled:bg-[#F4EFE8]" id="sendCodeBtn" type="button">获取验证码</button>
-</div>
-<p class="mt-1.5 hidden items-center gap-1 text-[11px] text-[#E8401F]" id="err-code">
-<iconify-icon class="text-[13px]" icon="solar:danger-circle-bold"></iconify-icon>
-<span>请输入 6 位验证码</span>
-</p>
-<p class="mt-1.5 hidden items-center gap-1 text-[10.5px] text-[#14945F]" id="codeHint">
-<iconify-icon class="text-[13px]" icon="solar:letter-unread-bold"></iconify-icon>
-            验证码已发送至 <span class="font-semibold" id="codePhone"></span>，演示环境可输入任意 6 位数字
-          </p>
-</div>
-</section>
-<!-- 协议 -->
-<div class="mx-4 mt-3 rounded-[18px] border border-[#F1E5D6] bg-[#FFFBF4] p-3.5">
-<label class="flex cursor-pointer items-start gap-2.5" for="agree">
-<input class="peer sr-only" id="agree" type="checkbox"/>
-<span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-[#D9CCBC] bg-white transition peer-checked:border-[#FF4D2E] peer-checked:bg-[#FF4D2E]">
-<iconify-icon class="text-[13px] text-white" icon="solar:check-read-linear"></iconify-icon>
-</span>
-<span class="text-[11.5px] leading-relaxed text-[#6B6058]">
-            未注册的手机号将自动为您创建账号，阅读并同意
-            <button class="font-semibold text-[#FF4D2E] underline decoration-[#FFB59E] underline-offset-2" onclick="event.preventDefault(); event.stopPropagation(); openSheet('agreementSheet')" type="button">《用户协议》</button>、
-            <button class="font-semibold text-[#FF4D2E] underline decoration-[#FFB59E] underline-offset-2" onclick="event.preventDefault(); event.stopPropagation(); openSheet('privacySheet')" type="button">《隐私协议》</button>、
-            <button class="font-semibold text-[#FF4D2E] underline decoration-[#FFB59E] underline-offset-2" onclick="event.preventDefault(); event.stopPropagation(); openSheet('privacySheet')" type="button">《儿童隐私协议》</button>
-          </span>
-</label>
-<p class="mt-2 hidden items-center gap-1 pl-7 text-[11px] text-[#E8401F]" id="err-agree">
-<iconify-icon class="text-[13px]" icon="solar:danger-circle-bold"></iconify-icon>
-          请先阅读并勾选同意协议
-        </p>
-</div>
 </main>
+
 <!-- 底部操作栏 -->
 <footer class="shrink-0 border-t border-[#F0E7DC] bg-white/95 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
-<button class="flex h-12 w-full items-center justify-center gap-1 rounded-2xl bg-[#FF4D2E] px-5 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(255,77,46,0.3)] transition active:scale-[0.98] disabled:bg-[#D8CCC0] disabled:shadow-none" disabled="" id="submitBtn" type="button">
+<button class="flex h-12 w-full items-center justify-center gap-1 rounded-2xl bg-[#FF4D2E] px-5 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(255,77,46,0.3)] transition active:scale-[0.98]" id="submitBtn" type="button">
           下一步
           <iconify-icon class="text-[16px]" icon="solar:alt-arrow-right-bold"></iconify-icon>
 </button>
 </footer>
-<!-- 协议弹层 -->
-<div class="hidden absolute inset-0 z-50" id="agreementSheet">
-<div class="absolute inset-0 bg-black/40" data-close="agreementSheet"></div>
-<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+
+<!-- 登录抽屉（点击「去登录」弹出） -->
+<div class="hidden absolute inset-0 z-50" id="loginSheet">
+<div class="absolute inset-0 bg-black/45" onclick="closeSheet('loginSheet')"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(18px+env(safe-area-inset-bottom))]">
 <div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
 <div class="flex items-center justify-between">
-<h3 class="text-[16px] font-extrabold text-[#2A211B]">用户服务协议</h3>
-<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('agreementSheet')" type="button">
+<h3 class="text-[17px] font-extrabold text-[#2A211B]">验证码登录</h3>
+<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('loginSheet')" type="button">
 <iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
 </button>
 </div>
-<div class="hide-scrollbar mt-3 max-h-[280px] space-y-2.5 overflow-y-auto pr-1 text-[11.5px] leading-relaxed text-[#6B6058]">
-<p>一、本服务面向幼儿园在读幼儿家庭，报名时请填写宝贝真实姓名、所在幼儿园及行政班级，以便完成学员建档与课程分班。</p>
-<p>二、报名信息将同步至课程服务系统；您填写的手机号可用于登录乐读 App，查看宝贝所在地区、年级及已报名课程。</p>
-<p>三、体验课名额有限，提交报名后请在 15 分钟内完成缴费，超时名额将自动释放。</p>
-<p>四、如需修改已提交的学员信息，可在缴费前返回报名页调整，或联系课程老师协助处理。</p>
+<p class="mt-1 text-[11.5px] text-[#8C8178]">未注册的手机号将自动为您创建乐读账号</p>
+<div class="mt-4 space-y-3">
+<div class="relative">
+<span class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[13px] font-semibold text-[#A79A8C]">+86</span>
+<input class="w-full h-12 rounded-2xl border border-transparent bg-[#FAF6F0] pl-12 pr-3.5 text-[14px] tracking-wide text-[#2A211B] placeholder:tracking-normal placeholder:text-[#B8AC9F] focus:outline-none focus:border-[#FFB59E] focus:bg-white transition" id="phone" inputmode="numeric" maxlength="11" placeholder="请输入 11 位手机号" type="tel"/>
 </div>
-<button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('agreementSheet')" type="button">我知道了</button>
+<div class="relative">
+<input class="w-full h-12 rounded-2xl border border-transparent bg-[#FAF6F0] pl-3.5 pr-[112px] text-[14px] tracking-[0.15em] text-[#2A211B] placeholder:tracking-normal placeholder:text-[#B8AC9F] focus:outline-none focus:border-[#FFB59E] focus:bg-white transition" id="code" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码" type="tel"/>
+<button class="absolute right-1.5 top-1.5 h-9 rounded-xl bg-[#FFF0E6] px-3 text-[12px] font-bold text-[#FF4D2E] active:scale-95 transition disabled:text-[#B8AC9F] disabled:bg-[#F4EFE8]" id="sendCodeBtn" type="button">获取验证码</button>
+</div>
+<label class="flex cursor-pointer items-start gap-2 pt-0.5" for="agree">
+<input class="peer sr-only" id="agree" type="checkbox"/>
+<span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border-2 border-[#D9CCBC] bg-white transition peer-checked:border-[#FF4D2E] peer-checked:bg-[#FF4D2E]">
+<iconify-icon class="text-[11px] text-white" icon="solar:check-read-linear"></iconify-icon>
+</span>
+<span class="text-[11px] leading-relaxed text-[#6B6058]">
+我已阅读并同意
+<button class="font-semibold text-[#FF4D2E] underline" onclick="event.preventDefault();event.stopPropagation();openSheet('agreementSheet')" type="button">《用户协议》</button>、<button class="font-semibold text-[#FF4D2E] underline" onclick="event.preventDefault();event.stopPropagation();openSheet('privacySheet')" type="button">《隐私协议》</button>、<button class="font-semibold text-[#FF4D2E] underline" onclick="event.preventDefault();event.stopPropagation();openSheet('privacySheet')" type="button">《儿童隐私协议》</button>
+</span>
+</label>
+<button class="h-12 w-full rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#F52D1B] text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(245,45,27,0.28)] active:scale-[0.99] transition" id="loginSubmitBtn" type="button">登录</button>
 </div>
 </div>
-<!-- 隐私政策弹层 -->
-<div class="hidden absolute inset-0 z-50" id="privacySheet">
-<div class="absolute inset-0 bg-black/40" data-close="privacySheet"></div>
-<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
-<div class="mx-auto mb-4 h-1 w-10 rounded-full bg-[#E8DED2]"></div>
-<div class="flex items-center justify-between">
-<h3 class="text-[16px] font-extrabold text-[#2A211B]">隐私政策</h3>
-<button aria-label="关闭" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#F6F1E9]" onclick="closeSheet('privacySheet')" type="button">
+</div>
+
+<!-- 切换学员抽屉（切换当前学员 / 删除学员 / 增加学员） -->
+<div class="hidden absolute inset-0 z-50" id="switchSheet">
+<div class="absolute inset-0 bg-black/45" onclick="closeSheet('switchSheet')"></div>
+<div class="absolute inset-x-0 bottom-0 max-h-[84%] flex flex-col rounded-t-[26px] bg-[#F6F1E9] pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<div class="px-5 flex items-center justify-between pb-3">
+<div class="flex items-center gap-2">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">切换学员</h3>
+<span class="text-[11px] text-[#8C8178]" id="switchCountText">(2/5)</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-[12px] font-bold text-[#FF4D2E]" id="manageBtn" type="button">管理学员</button>
+<button aria-label="关闭" class="flex h-7 w-7 items-center justify-center rounded-full bg-white" onclick="closeSheet('switchSheet')" type="button">
 <iconify-icon class="text-[17px] text-[#6B6058]" icon="solar:close-linear"></iconify-icon>
 </button>
 </div>
-<div class="hide-scrollbar mt-3 max-h-[280px] space-y-2.5 overflow-y-auto pr-1 text-[11.5px] leading-relaxed text-[#6B6058]">
-<p>我们仅收集完成课程报名所必需的信息：宝贝姓名、所在幼儿园、年级、行政班级及家长手机号。</p>
-<p>上述信息将用于学员建档、课程分班、上课提醒与课后服务，不会用于与报名无关的营销推送。</p>
-<p>我们采用加密传输与访问权限控制保护信息安全，除法律法规要求外，不会向无关第三方提供。</p>
-<p>您可以联系课程老师查询、更正或删除已提交的信息。</p>
 </div>
-<button class="mt-4 h-12 w-full rounded-2xl bg-[#FF4D2E] text-[15px] font-extrabold text-white active:scale-[0.99] transition" onclick="closeSheet('privacySheet')" type="button">我知道了</button>
+<div class="flex-1 min-h-0 overflow-y-auto px-4 space-y-2 hide-scrollbar" id="switchList"></div>
+<div class="px-4 pt-3 mt-2 border-t border-[#EAE0D3] space-y-2" id="addStudentArea">
+<div class="flex gap-2">
+<input class="flex-1 h-10 rounded-xl border border-[#E5D9CA] bg-white px-3 text-[13px] text-[#2A211B] placeholder:text-[#B8AC9F] focus:outline-none focus:border-[#FF4D2E]" id="newStuInput" maxlength="10" placeholder="输入新学员昵称（如：张二宝）" type="text"/>
+<button class="h-10 shrink-0 rounded-xl bg-[#FF4D2E] px-4 text-[12.5px] font-bold text-white active:scale-95 transition" id="addStuBtn" type="button">+ 增加学员</button>
 </div>
-</div>
-<!-- 已有学员确认弹窗（< 5个学员） -->
-<div class="hidden absolute inset-0 z-50 flex items-center justify-center px-5" id="registeredModal">
-<div class="absolute inset-0 bg-black/45" onclick="closeModal('registeredModal')"></div>
-<div class="relative w-full rounded-[24px] bg-white p-5 shadow-2xl">
-<h3 class="text-[16px] font-extrabold text-[#2A211B] leading-snug">您已在乐读注册过账号，请确认孩子信息：</h3>
-<p class="mt-1 text-[11px] text-[#8C8178]">请选择为新孩子建档，或覆盖已有学员的昵称与年级</p>
-<div class="mt-3.5 max-h-[260px] overflow-y-auto space-y-2 hide-scrollbar" id="registeredOptions"></div>
-<div class="mt-4 flex gap-2.5">
-<button class="h-11 flex-1 rounded-2xl border border-[#EADFD2] text-[13px] font-bold text-[#6B6058]" onclick="closeModal('registeredModal')" type="button">取消</button>
-<button class="h-11 flex-[1.4] rounded-2xl bg-[#FF4D2E] text-[13.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(255,77,46,0.28)]" id="confirmRegisteredBtn" type="button">确认并继续</button>
+<p class="text-center text-[10.5px] text-[#A79A8C]">温馨提示：最多可关联 5 名学员；新增后请完善下方宝贝信息</p>
 </div>
 </div>
 </div>
-<!-- 学员已达上限弹窗（满 5 个学员） -->
-<div class="hidden absolute inset-0 z-50 flex items-center justify-center px-5" id="limitModal">
-<div class="absolute inset-0 bg-black/45" onclick="closeModal('limitModal')"></div>
+
+<!-- 二次报名拦截弹窗 -->
+<div class="hidden absolute inset-0 z-50 flex items-center justify-center px-5" id="dupModal">
+<div class="absolute inset-0 bg-black/45" onclick="closeSheet('dupModal')"></div>
 <div class="relative w-full rounded-[24px] bg-white p-5 shadow-2xl">
 <div class="flex items-center gap-2">
 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF1E8] text-[#FF4D2E]">
 <iconify-icon class="text-[16px]" icon="solar:danger-triangle-bold"></iconify-icon>
 </span>
-<h3 class="text-[16px] font-extrabold text-[#2A211B]">学员已达上限</h3>
+<h3 class="text-[15.5px] font-extrabold text-[#2A211B]">当前学员已报名本课程</h3>
 </div>
-<p class="mt-1.5 text-[11.5px] leading-relaxed text-[#6B6058]">当前账号下已满 5 个学员，请选择覆盖以下任一学员信息，或返回群内联系运营协助解决：</p>
-<div class="mt-3 max-h-[230px] overflow-y-auto space-y-2 hide-scrollbar" id="limitOptions"></div>
-<div class="mt-4 space-y-2">
-<button class="h-11 w-full rounded-2xl bg-[#FF4D2E] text-[13.5px] font-extrabold text-white shadow-[0_6px_16px_rgba(255,77,46,0.28)]" id="confirmLimitBtn" type="button">覆盖所选学员信息并继续</button>
-<button class="h-10 w-full rounded-2xl border border-[#EADFD2] text-[12px] font-bold text-[#6B6058]" id="contactOpsBtn" type="button">返回群内联系运营协助解决</button>
+<p class="mt-2 text-[12px] leading-relaxed text-[#6B6058]">「<strong id="dupStuName">张大宝</strong>」已报名过该课程，不可重复报名。如需给其他孩子报名，请切换或新增学员。</p>
+<div class="mt-4">
+<button class="h-11 w-full rounded-2xl bg-[#FF4D2E] text-[14px] font-extrabold text-white" onclick="closeSheet('dupModal')" type="button">确定</button>
 </div>
 </div>
 </div>
-<!-- 运营协助引导弹窗 -->
-<div class="hidden absolute inset-0 z-50 flex items-center justify-center px-5" id="opsGuideModal">
-<div class="absolute inset-0 bg-black/45" onclick="closeModal('opsGuideModal')"></div>
-<div class="relative w-full rounded-[24px] bg-white p-5 shadow-2xl">
-<h3 class="text-[15.5px] font-extrabold text-[#2A211B]">请返回群聊联系运营处理</h3>
-<div class="mt-3 space-y-2 rounded-2xl bg-[#FAF6F0] p-3 text-[11.5px] leading-relaxed text-[#5B5048]">
-<p>1. 可前往「乐读 App」管理学员，删除 1 个成员后重新点击本链接填写（走新增学员流程）。</p>
-<p>2. 或更换其他手机号注册报名，后续使用新手机号账号登录上课。</p>
-</div>
-<button class="mt-4 h-11 w-full rounded-2xl bg-[#FF4D2E] text-[13.5px] font-extrabold text-white" onclick="closeModal('opsGuideModal'); closeModal('limitModal');" type="button">我知道了</button>
+
+<!-- 协议弹层 -->
+<div class="hidden absolute inset-0 z-50" id="agreementSheet">
+<div class="absolute inset-0 bg-black/40" onclick="closeSheet('agreementSheet')"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">用户协议</h3>
+<p class="mt-3 text-[12px] leading-relaxed text-[#6B6058]">本服务面向幼儿园在读幼儿家庭，报名信息将用于学员建档、课程分班与上课提醒。</p>
+<button class="mt-4 h-11 w-full rounded-2xl bg-[#FF4D2E] text-[14px] font-extrabold text-white" onclick="closeSheet('agreementSheet')" type="button">我知道了</button>
 </div>
 </div>
+<div class="hidden absolute inset-0 z-50" id="privacySheet">
+<div class="absolute inset-0 bg-black/40" onclick="closeSheet('privacySheet')"></div>
+<div class="absolute inset-x-0 bottom-0 rounded-t-[28px] bg-white p-5 pb-[calc(16px+env(safe-area-inset-bottom))]">
+<h3 class="text-[16px] font-extrabold text-[#2A211B]">隐私与儿童隐私协议</h3>
+<p class="mt-3 text-[12px] leading-relaxed text-[#6B6058]">我们仅收集完成报名所需的宝贝姓名、所在幼儿园、年级、行政班级及家长手机号，并严格加密保护。</p>
+<button class="mt-4 h-11 w-full rounded-2xl bg-[#FF4D2E] text-[14px] font-extrabold text-white" onclick="closeSheet('privacySheet')" type="button">我知道了</button>
+</div>
+</div>
+
 <!-- 轻提示 -->
-<div class="pointer-events-none absolute left-1/2 top-[92px] z-[60] max-w-[300px] -translate-x-1/2 rounded-full bg-[#2A211B]/92 px-4 py-2 text-center text-[11.5px] font-medium leading-snug text-white opacity-0 transition-opacity duration-200" id="toast"></div>
+<div class="pointer-events-none absolute left-1/2 top-[92px] z-[70] max-w-[300px] -translate-x-1/2 rounded-full bg-[#1F2329] px-4 py-2 text-center text-[12px] font-semibold leading-snug text-white shadow-lg opacity-0 transition-opacity duration-200" id="toast" style="background:rgba(31,35,41,0.92)"></div>
 </div>
+
 <script>
     const SCHOOL = "阳光雨露幼儿园 · 朝阳园";
     const CLASS_MAP = {
       "小班": ["小一班", "小二班", "小三班"],
       "中班": ["中一班", "中二班", "中三班"],
       "大班": ["大一班", "大二班"]
+    };
+    const urlQuery = new URLSearchParams(window.location.search);
+    const initialGrade = CLASS_MAP[urlQuery.get("grade")] ? urlQuery.get("grade") : "中班";
+
+    const state = {
+      scene: urlQuery.get("scene") || "unlogged",
+      loggedIn: false,
+      phone: "13800006688",
+      manageMode: false,
+      currentId: "s1",
+      students: []
     };
 
     const nameInput = document.getElementById("childName");
@@ -286,341 +287,288 @@
     const sendCodeBtn = document.getElementById("sendCodeBtn");
     const agreeBox = document.getElementById("agree");
     const submitBtn = document.getElementById("submitBtn");
-    const errAgree = document.getElementById("err-agree");
-    const codeHint = document.getElementById("codeHint");
-    const codePhone = document.getElementById("codePhone");
 
-    const urlQuery = new URLSearchParams(window.location.search);
-    const initialGrade = urlQuery.get("grade") || "中班";
-    if (CLASS_MAP[initialGrade]) gradeSelect.value = initialGrade;
-    const initClasses = CLASS_MAP[gradeSelect.value] || [];
-    classSelect.innerHTML = '<option value="">请选择班级</option>' + initClasses.map((item) => '<option value="' + item + '">' + item + '</option>').join("");
-    if (urlQuery.get("name")) nameInput.value = urlQuery.get("name");
-    if (urlQuery.get("cls") && initClasses.includes(urlQuery.get("cls"))) classSelect.value = urlQuery.get("cls");
-    if (urlQuery.get("phone")) phoneInput.value = urlQuery.get("phone");
+    gradeSelect.value = initialGrade;
+    const initClasses = CLASS_MAP[initialGrade];
+    classSelect.innerHTML = '<option value="">请选择班级</option>' + initClasses.map(c => `<option value="${c}">${c}</option>`).join("");
 
     let toastTimer = null;
-    let countdownTimer = null;
-
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.remove("opacity-0");
-      toast.classList.add("opacity-100");
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0"); t.classList.add("opacity-100");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("opacity-100");
-        toast.classList.add("opacity-0");
-      }, 2200);
+      toastTimer = setTimeout(() => { t.classList.remove("opacity-100"); t.classList.add("opacity-0"); }, 2200);
+    }
+    function openSheet(id) { document.getElementById(id)?.classList.remove("hidden"); }
+    function closeSheet(id) { document.getElementById(id)?.classList.add("hidden"); }
+
+    function applyScene(scene) {
+      if (scene === "sync") {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem("ld_h5_state") || "null");
+          if (saved && saved.students && saved.students.length) {
+            state.loggedIn = true;
+            state.phone = saved.phone || "13800006688";
+            state.students = saved.students;
+            state.currentId = saved.currentId || saved.students[0].id;
+            state.scene = "logged_unenrolled";
+            renderAll();
+            return;
+          }
+        } catch (e) {}
+      }
+      state.scene = scene;
+      state.manageMode = false;
+      if (scene === "unlogged") {
+        state.loggedIn = false;
+        state.students = [];
+        state.currentId = "";
+        nameInput.value = "";
+        classSelect.value = "";
+        sessionStorage.removeItem("ld_h5_state");
+      } else if (scene === "logged_new_created") {
+        state.loggedIn = true;
+        state.phone = urlQuery.get("phone") || "13800006688";
+        const stuName = urlQuery.get("stuName") || ("学员" + Math.floor(100000 + Math.random() * 900000));
+        state.students = [
+          { id: "s_new", name: stuName, enrolled: false, cls: "", city: "北京市", grade: initialGrade, no: "9000 2620 2724 7860" }
+        ];
+        state.currentId = "s_new";
+      } else if (scene === "logged_enrolled") {
+        state.loggedIn = true;
+        state.students = [
+          { id: "s1", name: "张大宝", enrolled: true, cls: "中一班", city: "北京市", grade: initialGrade, no: "9000 2620 2724 7860" }
+        ];
+        state.currentId = "s1";
+      } else if (scene === "logged_unenrolled") {
+        state.loggedIn = true;
+        state.students = [
+          { id: "s1", name: "乐乐", enrolled: false, cls: "", city: "北京市", grade: initialGrade, no: "9000 2620 2724 8812" },
+          { id: "s2", name: "张大宝", enrolled: true, cls: "中一班", city: "北京市", grade: initialGrade, no: "9000 2620 2724 7860" }
+        ];
+        state.currentId = "s1";
+      } else if (scene === "logged_full") {
+        state.loggedIn = true;
+        state.students = [
+          { id: "s1", name: "张大宝", enrolled: true, cls: "中一班", city: "北京市", grade: initialGrade, no: "9000 2620 2724 7860" },
+          { id: "s2", name: "乐乐", enrolled: false, cls: "", city: "北京市", grade: "小班", no: "9000 2620 2724 8812" },
+          { id: "s3", name: "朵朵", enrolled: false, cls: "", city: "北京市", grade: "中班", no: "9000 2620 2724 8813" },
+          { id: "s4", name: "轩轩", enrolled: false, cls: "", city: "北京市", grade: "小班", no: "9000 2620 2724 8814" },
+          { id: "s5", name: "糖糖", enrolled: false, cls: "", city: "北京市", grade: "大班", no: "9000 2620 2724 8815" }
+        ];
+        state.currentId = "s1";
+      }
+      if (state.loggedIn) {
+        sessionStorage.setItem("ld_h5_state", JSON.stringify({ loggedIn: true, phone: state.phone, currentId: state.currentId, students: state.students }));
+      }
+      renderAll();
     }
 
-    function openSheet(id) {
-      const sheet = document.getElementById(id);
-      if (sheet) sheet.classList.remove("hidden");
+    function currentStudent() {
+      return state.students.find(s => s.id === state.currentId) || null;
     }
 
-    function closeSheet(id) {
-      const sheet = document.getElementById(id);
-      if (sheet) sheet.classList.add("hidden");
-    }
+    function renderAll() {
+      document.querySelectorAll(".demo-scene").forEach(btn => {
+        const on = btn.getAttribute("data-scene") === state.scene;
+        btn.className = `demo-scene rounded-full px-2.5 py-1 font-semibold ${on ? "bg-[#FF4D2E] text-white" : "bg-[#FAF6F0] text-[#6B6058]"}`;
+      });
 
-    document.querySelectorAll("[data-close]").forEach((el) => {
-      el.addEventListener("click", () => closeSheet(el.getAttribute("data-close")));
-    });
+      document.getElementById("loginCard").classList.toggle("hidden", state.loggedIn);
+      document.getElementById("loggedHeaderCard").classList.toggle("hidden", !state.loggedIn);
+      document.getElementById("formActionTip").classList.toggle("hidden", !state.loggedIn);
+      nameInput.readOnly = !state.loggedIn;
 
-    function setError(field, message) {
-      const err = document.getElementById("err-" + field);
-      if (err) {
-        const text = err.querySelector("span");
-        if (text && message) text.textContent = message;
-        err.classList.remove("hidden");
-        err.classList.add("flex");
-      }
-      const input = field === "name" ? nameInput : field === "phone" ? phoneInput : field === "code" ? codeInput : field === "grade" ? gradeSelect : classSelect;
-      if (input) {
-        input.classList.add("border-[#FF8C73]", "bg-[#FFF6F3]");
-        input.classList.remove("border-transparent");
-      }
-    }
-
-    function clearError(field) {
-      const err = document.getElementById("err-" + field);
-      if (err) {
-        err.classList.add("hidden");
-        err.classList.remove("flex");
-      }
-      const input = field === "name" ? nameInput : field === "phone" ? phoneInput : field === "code" ? codeInput : field === "grade" ? gradeSelect : classSelect;
-      if (input) {
-        input.classList.remove("border-[#FF8C73]", "bg-[#FFF6F3]");
-        input.classList.add("border-transparent");
-      }
-    }
-
-    function syncAgreeState() {
-      const agreed = agreeBox.checked;
-      submitBtn.disabled = !agreed;
-      submitBtn.classList.toggle("bg-[#FF4D2E]", agreed);
-      submitBtn.classList.toggle("bg-[#D8CCC0]", !agreed);
-      if (agreed) {
-        errAgree.classList.add("hidden");
-        errAgree.classList.remove("flex");
-      }
-    }
-
-    agreeBox.addEventListener("change", syncAgreeState);
-
-    classSelect.addEventListener("change", () => clearError("class"));
-
-    phoneInput.addEventListener("input", () => {
-      phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11);
-      clearError("phone");
-    });
-
-    phoneInput.addEventListener("blur", () => {
-      const phone = phoneInput.value.trim();
-      if (phone && !/^1[3-9]\d{9}$/.test(phone)) {
-        setError("phone", "请输入正确的 11 位手机号");
-      }
-    });
-
-    codeInput.addEventListener("input", () => {
-      codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6);
-      clearError("code");
-    });
-
-    nameInput.addEventListener("input", () => clearError("name"));
-
-    function sendCode() {
-      const phone = phoneInput.value.trim();
-      if (!/^1[3-9]\d{9}$/.test(phone)) {
-        setError("phone", "请先填写正确的 11 位手机号");
-        phoneInput.focus();
+      if (!state.loggedIn) {
+        submitBtn.className = "flex h-12 w-full items-center justify-center gap-1 rounded-2xl bg-[#D8CCC0] px-5 text-[15px] font-extrabold text-white transition";
         return;
       }
-      clearError("phone");
-      codePhone.textContent = phone.slice(0, 3) + "****" + phone.slice(7);
-      codeHint.classList.remove("hidden");
-      codeHint.classList.add("flex");
-      showToast("验证码已发送，请注意查收");
-      let seconds = 60;
+
+      const cur = currentStudent();
+      if (cur) {
+        document.getElementById("curStuAvatar").textContent = cur.name.slice(0, 1);
+        document.getElementById("curStuName").textContent = cur.name;
+        const tag = document.getElementById("curStuStatusTag");
+        tag.textContent = cur.enrolled ? "已报名" : "未报名";
+        tag.className = cur.enrolled
+          ? "shrink-0 rounded-md bg-[#E9E2D8] px-1.5 py-0.5 text-[10px] font-bold text-[#7A7168]"
+          : "shrink-0 rounded-md bg-[#FFF0E6] px-1.5 py-0.5 text-[10px] font-bold text-[#FF4D2E]";
+        nameInput.value = /^学员\d+$/.test(cur.name) ? "" : cur.name;
+        classSelect.value = cur.cls && initClasses.includes(cur.cls) ? cur.cls : "";
+      }
+      submitBtn.className = "flex h-12 w-full items-center justify-center gap-1 rounded-2xl bg-[#FF4D2E] px-5 text-[15px] font-extrabold text-white shadow-[0_8px_20px_rgba(255,77,46,0.3)] transition active:scale-[0.98]";
+    }
+
+    function openSwitchDrawerInForm() {
+      sessionStorage.setItem("ld_h5_state", JSON.stringify({ loggedIn: true, phone: state.phone, currentId: state.currentId, students: state.students }));
+      window.location.href = `myself.html?from=form&grade=${encodeURIComponent(initialGrade)}`;
+    }
+
+    function renderSwitchList() {
+      document.getElementById("switchCountText").textContent = `(${state.students.length}/5)`;
+      document.getElementById("manageBtn").textContent = state.manageMode ? "完成" : "管理学员";
+      document.getElementById("addStudentArea").classList.toggle("hidden", state.manageMode);
+      const wrap = document.getElementById("switchList");
+      wrap.innerHTML = state.students.map(st => {
+        const isCur = st.id === state.currentId;
+        return `
+          <div class="flex items-center justify-between rounded-2xl bg-white p-3.5 shadow-sm border ${isCur ? "border-[#FF4D2E]" : "border-transparent"}">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFE7D6] text-[13px] font-black text-[#FF4D2E]">${st.name.slice(0, 1)}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <strong class="truncate text-[13.5px] text-[#2A211B]">${st.name}</strong>
+                  <span class="rounded px-1.5 py-0.5 text-[9.5px] font-bold ${st.enrolled ? "bg-[#E9E2D8] text-[#7A7168]" : "bg-[#FFF0E6] text-[#FF4D2E]"}">${st.enrolled ? "已报名" : "未报名"}</span>
+                </div>
+                <p class="mt-0.5 text-[11px] text-[#8C8178]">${initialGrade}${st.cls ? " · " + st.cls : ""}</p>
+              </div>
+            </div>
+            ${state.manageMode
+              ? `<button type="button" onclick="deleteStudent('${st.id}')" class="shrink-0 rounded-full border border-[#FFD1C7] px-3 py-1 text-[11px] font-bold text-[#FF4D2E]">删除</button>`
+              : `<button type="button" onclick="selectStudent('${st.id}')" class="shrink-0 rounded-full px-3 py-1 text-[11px] font-bold ${isCur ? "bg-[#FF4D2E] text-white" : "bg-[#FFF0E6] text-[#FF4D2E]"}">${isCur ? "当前学员" : "设为当前"}</button>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectStudent(id) {
+      state.currentId = id;
+      closeSheet("switchSheet");
+      renderAll();
+      const cur = currentStudent();
+      if (cur) showToast("已切换当前学员为：" + cur.name);
+    }
+
+    function deleteStudent(id) {
+      if (state.students.length <= 1) {
+        showToast("至少保留 1 名学员");
+        return;
+      }
+      const target = state.students.find(s => s.id === id);
+      if (target?.enrolled) {
+        showToast("已报名本课程的学员不可删除");
+        return;
+      }
+      state.students = state.students.filter(s => s.id !== id);
+      if (state.currentId === id) state.currentId = state.students[0]?.id || "";
+      renderSwitchList();
+      renderAll();
+      showToast("已删除学员");
+    }
+
+    document.getElementById("openSwitchBtn").addEventListener("click", openSwitchDrawerInForm);
+    document.getElementById("manageBtn").addEventListener("click", () => {
+      state.manageMode = !state.manageMode;
+      renderSwitchList();
+    });
+    document.getElementById("addStuBtn").addEventListener("click", () => {
+      if (state.students.length >= 5) {
+        showToast("最多可关联 5 名学员，请先删除不需要的学员");
+        return;
+      }
+      const input = document.getElementById("newStuInput");
+      const newName = input.value.trim() || "新学员";
+      const newId = "s_" + Date.now();
+      state.students.unshift({ id: newId, name: newName, enrolled: false, cls: "" });
+      state.currentId = newId;
+      input.value = "";
+      closeSheet("switchSheet");
+      renderAll();
+      showToast("已新增学员，请完善下方宝贝信息后点下一步");
+    });
+
+    function goLoginPage() {
+      window.location.href = `login.html?grade=${encodeURIComponent(initialGrade)}`;
+    }
+
+    nameInput.addEventListener("mousedown", (e) => { if (!state.loggedIn) { e.preventDefault(); showToast("请先登录"); } });
+    nameInput.addEventListener("focus", () => { if (!state.loggedIn) { nameInput.blur(); showToast("请先登录"); } });
+    nameInput.addEventListener("input", () => { if (!state.loggedIn) { nameInput.value = ""; showToast("请先登录"); } });
+    classSelect.addEventListener("mousedown", (e) => { if (!state.loggedIn) { e.preventDefault(); showToast("请先登录"); } });
+    classSelect.addEventListener("change", () => { if (!state.loggedIn) { classSelect.value = ""; showToast("请先登录"); } });
+
+    phoneInput.addEventListener("input", () => { phoneInput.value = phoneInput.value.replace(/\D/g, "").slice(0, 11); });
+    codeInput.addEventListener("input", () => { codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 6); });
+    let countdownTimer = null;
+    sendCodeBtn.addEventListener("click", () => {
+      const p = phoneInput.value.trim();
+      if (!/^1[3-9]\d{9}$/.test(p)) { showToast("请输入正确的 11 位手机号"); return; }
+      showToast("验证码已发送（演示可填任意6位数字）");
+      let sec = 60;
       sendCodeBtn.disabled = true;
-      sendCodeBtn.textContent = seconds + "s 后重发";
+      sendCodeBtn.textContent = sec + "s";
       clearInterval(countdownTimer);
       countdownTimer = setInterval(() => {
-        seconds -= 1;
-        if (seconds <= 0) {
-          clearInterval(countdownTimer);
-          sendCodeBtn.disabled = false;
-          sendCodeBtn.textContent = "重新获取";
-          return;
-        }
-        sendCodeBtn.textContent = seconds + "s 后重发";
+        sec -= 1;
+        if (sec <= 0) { clearInterval(countdownTimer); sendCodeBtn.disabled = false; sendCodeBtn.textContent = "重新获取"; return; }
+        sendCodeBtn.textContent = sec + "s";
       }, 1000);
-    }
+    });
 
-    sendCodeBtn.addEventListener("click", sendCode);
-
-    function validateForm() {
-      let valid = true;
-      const name = nameInput.value.trim();
-      if (!name) {
-        setError("name", "请填写宝贝姓名");
-        valid = false;
-      } else if (name.length < 2) {
-        setError("name", "姓名至少 2 个字");
-        valid = false;
-      }
-
-      if (!gradeSelect.value) {
-        setError("grade", "请选择年级");
-        valid = false;
-      }
-
-      if (!classSelect.value) {
-        setError("class", "请选择宝贝所在班级");
-        valid = false;
-      }
-
-      const phone = phoneInput.value.trim();
-      if (!phone) {
-        setError("phone", "请填写家长手机号");
-        valid = false;
-      } else if (!/^1[3-9]\d{9}$/.test(phone)) {
-        setError("phone", "请输入正确的 11 位手机号");
-        valid = false;
-      }
-
-      if (!/^\d{6}$/.test(codeInput.value.trim())) {
-        setError("code", "请输入 6 位短信验证码");
-        valid = false;
-      }
-
-      if (!agreeBox.checked) {
-        errAgree.classList.remove("hidden");
-        errAgree.classList.add("flex");
-        valid = false;
-      }
-
-      return valid;
-    }
+    document.getElementById("loginSubmitBtn").addEventListener("click", () => {
+      const p = phoneInput.value.trim();
+      if (!/^1[3-9]\d{9}$/.test(p)) { showToast("请输入正确的 11 位手机号"); return; }
+      if (!/^\d{6}$/.test(codeInput.value.trim())) { showToast("请输入 6 位验证码"); return; }
+      if (!agreeBox.checked) { showToast("请先阅读并勾选协议"); return; }
+      state.loggedIn = true;
+      state.phone = p;
+      // 演示：默认登录后创建一个未报名新学员供填写（保留未登录时已填的姓名与班级）
+      const draftName = nameInput.value.trim();
+      const draftCls = classSelect.value;
+      state.students = [{ id: "s_new", name: draftName || "新学员", enrolled: false, cls: draftCls }];
+      state.currentId = "s_new";
+      closeSheet("loginSheet");
+      renderAll();
+      showToast("登录成功，请填写下方宝贝信息");
+    });
 
     submitBtn.addEventListener("click", () => {
-      if (!agreeBox.checked) {
-        errAgree.classList.remove("hidden");
-        errAgree.classList.add("flex");
-        showToast("请先阅读并勾选用户协议");
+      if (!state.loggedIn) {
+        showToast("请先登录");
         return;
       }
-      if (!validateForm()) {
-        showToast("请检查标红的填写项");
-        const firstError = document.querySelector("#mainScroll .border-\\[\\#FF8C73\\]");
-        if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+      const cur = currentStudent();
+      if (cur && cur.enrolled) {
+        document.getElementById("dupStuName").textContent = cur.name;
+        openSheet("dupModal");
         return;
       }
-
       const name = nameInput.value.trim();
-      if (accountScene === "existing") {
-        openRegisteredModal(name);
+      if (!name || name.length < 2) {
+        document.getElementById("err-name").classList.remove("hidden");
+        document.getElementById("err-name").classList.add("flex");
+        showToast("请填写宝贝真实姓名");
         return;
       }
-      if (accountScene === "full") {
-        openLimitModal(name);
+      document.getElementById("err-name").classList.add("hidden");
+      if (!classSelect.value) {
+        document.getElementById("err-class").classList.remove("hidden");
+        document.getElementById("err-class").classList.add("flex");
+        showToast("请选择行政班级");
         return;
       }
-      goToPayment(name);
-    });
+      document.getElementById("err-class").classList.add("hidden");
 
-    const EXISTING_STUDENTS_2 = [
-      { id: "stu_1", nickname: "小宝", grade: "小班" },
-      { id: "stu_2", nickname: "乐乐", grade: "大班" }
-    ];
-    const EXISTING_STUDENTS_5 = [
-      { id: "stu_1", nickname: "小宝", grade: "小班" },
-      { id: "stu_2", nickname: "乐乐", grade: "大班" },
-      { id: "stu_3", nickname: "朵朵", grade: "中班" },
-      { id: "stu_4", nickname: "轩轩", grade: "小班" },
-      { id: "stu_5", nickname: "糖糖", grade: "大班" }
-    ];
-    let accountScene = urlQuery.get("scene") || "existing";
-    let selectedRegisteredChoice = "new";
-    let selectedLimitChoice = "stu_1";
-
-    function syncSceneBtns() {
-      document.querySelectorAll(".demo-scene").forEach((btn) => {
-        const active = btn.getAttribute("data-scene") === accountScene;
-        btn.classList.toggle("bg-[#FF4D2E]", active);
-        btn.classList.toggle("text-white", active);
-        btn.classList.toggle("bg-[#FAF6F0]", !active);
-        btn.classList.toggle("text-[#6B6058]", !active);
-      });
-    }
-    document.querySelectorAll(".demo-scene").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        accountScene = btn.getAttribute("data-scene");
-        syncSceneBtns();
-        const labels = { new: "新手机号（无历史学员）", existing: "已有 2 个学员", full: "已满 5 个学员（达上限）" };
-        showToast("已切换演示场景：" + labels[accountScene]);
-      });
-    });
-    document.getElementById("quickFillBtn").addEventListener("click", () => {
-      nameInput.value = "张念一";
-      classSelect.value = initClasses[0] || "中一班";
-      phoneInput.value = "13800006688";
-      codeInput.value = "123456";
-      agreeBox.checked = true;
-      clearError("name"); clearError("class"); clearError("phone"); clearError("code");
-      syncAgreeState();
-      showToast("已填充演示数据，点击「下一步」触发校验");
-    });
-    syncSceneBtns();
-
-    function closeModal(id) {
-      const el = document.getElementById(id);
-      if (el) el.classList.add("hidden");
-    }
-
-    function openRegisteredModal(newName) {
-      selectedRegisteredChoice = "new";
-      const wrap = document.getElementById("registeredOptions");
-      const items = [
-        { key: "new", title: `新增学员【${newName}】`, sub: "按本次填写新建学员，客户端新学员置顶" },
-        ...EXISTING_STUDENTS_2.map((s) => ({ key: s.id, title: `覆盖【${s.nickname}】学员`, sub: `原年级：${s.grade} · 昵称与年级将被新信息覆盖` }))
-      ];
-      wrap.innerHTML = items.map((it) => `
-        <button type="button" data-reg-choice="${it.key}" class="w-full flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition ${it.key === selectedRegisteredChoice ? "border-[#FF4D2E] bg-[#FFF8F5]" : "border-[#EFE6DA] bg-[#FAF6F0]"}">
-          <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${it.key === selectedRegisteredChoice ? "border-[#FF4D2E] bg-[#FF4D2E]" : "border-[#CBBFB2] bg-white"}">
-            ${it.key === selectedRegisteredChoice ? '<span class="h-1.5 w-1.5 rounded-full bg-white"></span>' : ""}
-          </span>
-          <span class="min-w-0 flex-1 block truncate text-[13px] font-bold text-[#2A211B]">${it.title}</span>
-        </button>
-      `).join("");
-      wrap.querySelectorAll("[data-reg-choice]").forEach((b) => {
-        b.addEventListener("click", () => {
-          selectedRegisteredChoice = b.getAttribute("data-reg-choice");
-          wrap.querySelectorAll("[data-reg-choice]").forEach((o) => {
-            const on = o.getAttribute("data-reg-choice") === selectedRegisteredChoice;
-            o.className = `w-full flex items-center gap-2.5 rounded-2xl border px-3.5 py-3 text-left transition ${on ? "border-[#FF4D2E] bg-[#FFF8F5]" : "border-[#EFE6DA] bg-[#FAF6F0]"}`;
-            o.querySelector("span").className = `flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[#FF4D2E] bg-[#FF4D2E]" : "border-[#CBBFB2] bg-white"}`;
-            o.querySelector("span").innerHTML = on ? '<span class="h-1.5 w-1.5 rounded-full bg-white"></span>' : "";
-          });
-        });
-      });
-      document.getElementById("registeredModal").classList.remove("hidden");
-    }
-
-    function openLimitModal(newName) {
-      selectedLimitChoice = EXISTING_STUDENTS_5[0].id;
-      const wrap = document.getElementById("limitOptions");
-      wrap.innerHTML = EXISTING_STUDENTS_5.map((s, idx) => `
-        <button type="button" data-lim-choice="${s.id}" class="w-full flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition ${s.id === selectedLimitChoice ? "border-[#FF4D2E] bg-[#FFF8F5]" : "border-[#EFE6DA] bg-[#FAF6F0]"}">
-          <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${s.id === selectedLimitChoice ? "border-[#FF4D2E] bg-[#FF4D2E]" : "border-[#CBBFB2] bg-white"}">
-            ${s.id === selectedLimitChoice ? '<span class="h-1.5 w-1.5 rounded-full bg-white"></span>' : ""}
-          </span>
-          <span class="min-w-0 flex-1 block truncate text-[12.5px] font-bold text-[#2A211B]">${idx + 1}. 覆盖【${s.nickname}】学员</span>
-        </button>
-      `).join("");
-      wrap.querySelectorAll("[data-lim-choice]").forEach((b) => {
-        b.addEventListener("click", () => {
-          selectedLimitChoice = b.getAttribute("data-lim-choice");
-          wrap.querySelectorAll("[data-lim-choice]").forEach((o) => {
-            const on = o.getAttribute("data-lim-choice") === selectedLimitChoice;
-            o.className = `w-full flex items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition ${on ? "border-[#FF4D2E] bg-[#FFF8F5]" : "border-[#EFE6DA] bg-[#FAF6F0]"}`;
-            o.querySelector("span").className = `flex h-4 w-4 shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-[#FF4D2E] bg-[#FF4D2E]" : "border-[#CBBFB2] bg-white"}`;
-            o.querySelector("span").innerHTML = on ? '<span class="h-1.5 w-1.5 rounded-full bg-white"></span>' : "";
-          });
-        });
-      });
-      document.getElementById("limitModal").classList.remove("hidden");
-    }
-
-    function goToPayment(name) {
+      if (cur) {
+        cur.name = name;
+        cur.cls = classSelect.value;
+      }
       const params = new URLSearchParams({
         name,
-        grade: gradeSelect.value,
+        grade: initialGrade,
         cls: classSelect.value,
-        phone: phoneInput.value.trim(),
+        phone: state.phone,
         school: SCHOOL
       });
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span class="inline-flex items-center gap-1.5"><iconify-icon icon="solar:refresh-bold" class="animate-spin text-[15px]"></iconify-icon>正在提交…</span>';
-      setTimeout(() => {
-        window.location.href = "payment.html?" + params.toString();
-      }, 500);
-    }
-
-    document.getElementById("confirmRegisteredBtn").addEventListener("click", () => {
-      closeModal("registeredModal");
-      goToPayment(nameInput.value.trim());
-    });
-    document.getElementById("confirmLimitBtn").addEventListener("click", () => {
-      closeModal("limitModal");
-      goToPayment(nameInput.value.trim());
-    });
-    document.getElementById("contactOpsBtn").addEventListener("click", () => {
-      document.getElementById("opsGuideModal").classList.remove("hidden");
+      window.location.href = "payment.html?" + params.toString();
     });
 
-    syncAgreeState();
-  </script>
+    document.querySelectorAll(".demo-scene").forEach(btn => {
+      btn.addEventListener("click", () => applyScene(btn.getAttribute("data-scene")));
+    });
+
+    applyScene(state.scene);
+</script>
 </body>
 </html>
