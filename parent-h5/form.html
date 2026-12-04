@@ -269,9 +269,12 @@
     };
     const urlQuery = new URLSearchParams(window.location.search);
     const initialGrade = CLASS_MAP[urlQuery.get("grade")] ? urlQuery.get("grade") : "中班";
+    if (!urlQuery.get("scene") && !sessionStorage.getItem("ld_h5_state") && !location.search.includes("full=1")) {
+      window.location.replace("login.html" + window.location.search);
+    }
 
     const state = {
-      scene: urlQuery.get("scene") || "unlogged",
+      scene: urlQuery.get("scene") || (sessionStorage.getItem("ld_h5_state") ? "sync" : "unlogged"),
       loggedIn: false,
       phone: "13800006688",
       manageMode: false,
