@@ -151,7 +151,7 @@
     const q = new URLSearchParams(window.location.search);
     const from = q.get("from") || "form";
     const linkGrade = q.get("grade") || "中班";
-    document.getElementById("backLink").href = `form.html?scene=sync&grade=${encodeURIComponent(linkGrade)}`;
+    document.getElementById("backLink").href = `myself.html?from=${encodeURIComponent(from)}&grade=${encodeURIComponent(linkGrade)}`;
 
     let state = null;
     try { state = JSON.parse(sessionStorage.getItem("ld_h5_state") || "null"); } catch (e) {}

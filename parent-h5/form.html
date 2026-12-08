@@ -273,7 +273,7 @@
     }
 
     const state = {
-      scene: urlQuery.get("scene") || (sessionStorage.getItem("ld_h5_state") ? "sync" : "unlogged"),
+      scene: urlQuery.get("scene") || (sessionStorage.getItem("ld_h5_state") ? "sync" : "logged_unenrolled"),
       loggedIn: false,
       phone: "13800006688",
       manageMode: false,
@@ -403,7 +403,7 @@
 
     function openSwitchDrawerInForm() {
       sessionStorage.setItem("ld_h5_state", JSON.stringify({ loggedIn: true, phone: state.phone, currentId: state.currentId, students: state.students }));
-      window.location.href = `switch.html?from=form&grade=${encodeURIComponent(initialGrade)}`;
+      window.location.href = `myself.html?from=form&grade=${encodeURIComponent(initialGrade)}`;
     }
 
     function renderSwitchList() {

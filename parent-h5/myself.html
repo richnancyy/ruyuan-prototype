@@ -83,7 +83,7 @@
     const q = new URLSearchParams(window.location.search);
     const from = q.get("from") || "form";
     const grade = q.get("grade") || "中班";
-    document.getElementById("backBtn").href = from === "payment" ? `payment.html?grade=${encodeURIComponent(grade)}` : `form.html?grade=${encodeURIComponent(grade)}`;
+    document.getElementById("backBtn").href = from === "payment" ? `payment.html?grade=${encodeURIComponent(grade)}` : `form.html?scene=sync&grade=${encodeURIComponent(grade)}`;
     document.getElementById("studentEntry").href = `switch.html?from=${encodeURIComponent(from)}&grade=${encodeURIComponent(grade)}`;
 
     try {
